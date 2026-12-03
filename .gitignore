@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Builds
+frontend/dist/
+!frontend/dist/.gitkeep
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Backend runtime data
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/uploads/catalog/
+backend/.data/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store

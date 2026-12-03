@@ -1,0 +1,277 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Trideva design system — Apple-inspired glassmorphism.
+  All colours are HSL channels so Tailwind opacity modifiers work.
+*/
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 222 22% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 22% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 22% 11%;
+
+    /* Brand: electric emerald */
+    --primary: 156 72% 34%;
+    --primary-foreground: 0 0% 100%;
+    --brand: 156 72% 34%;
+    --brand-2: 190 85% 42%;
+    --brand-3: 84 70% 45%;
+
+    --secondary: 220 16% 94%;
+    --secondary-foreground: 222 22% 11%;
+    --muted: 220 16% 94%;
+    --muted-foreground: 220 9% 44%;
+    --accent: 156 50% 94%;
+    --accent-foreground: 156 72% 24%;
+
+    --destructive: 0 78% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 65% 38%;
+    --warning: 36 95% 50%;
+
+    --border: 220 14% 88%;
+    --input: 220 14% 88%;
+    --ring: 156 72% 34%;
+
+    --radius: 1rem;
+
+    /* Glass tokens */
+    --glass-bg: 0 0% 100% / 0.58;
+    --glass-bg-strong: 0 0% 100% / 0.78;
+    --glass-border: 0 0% 100% / 0.7;
+    --glass-shadow: 0 1px 1px rgba(16, 24, 40, 0.02), 0 8px 32px -8px rgba(16, 24, 40, 0.12);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 22% 11%;
+    --sidebar-primary: 156 72% 34%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 16% 94%;
+    --sidebar-accent-foreground: 222 22% 11%;
+    --sidebar-border: 220 14% 88%;
+    --sidebar-ring: 156 72% 34%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    letter-spacing: -0.011em;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+  }
+
+  /* Chinese reads better without the tight Latin letter-spacing */
+  :lang(zh) h1, :lang(zh) h2, :lang(zh) h3, :lang(zh) .section-title {
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: hsl(var(--brand) / 0.2);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.55);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Frosted glass surfaces */
+  .glass {
+    background: hsl(var(--glass-bg));
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow), inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
+  .glass-strong {
+    background: hsl(var(--glass-bg-strong));
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow), inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
+    backdrop-filter: blur(40px) saturate(200%);
+  }
+  .glass-dark {
+    background: rgba(18, 20, 24, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    backdrop-filter: blur(28px) saturate(160%);
+  }
+  .glass-hover {
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .glass-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1px 1px rgba(16, 24, 40, 0.02), 0 24px 48px -12px rgba(16, 24, 40, 0.18),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .glass-input {
+    @apply h-11 w-full rounded-xl border border-black/[0.06] bg-white/60 px-3.5 text-[15px] text-foreground outline-none transition-all
+      placeholder:text-muted-foreground/70 focus:border-primary/40 focus:bg-white/90 focus:ring-4 focus:ring-primary/10
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  textarea.glass-input {
+    @apply h-auto py-3;
+  }
+
+  /* Apple-style pill buttons */
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-all duration-300
+      active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20;
+  }
+  .btn-primary {
+    @apply btn-pill bg-foreground text-white shadow-lg shadow-black/10 hover:bg-foreground/85;
+  }
+  .btn-brand {
+    @apply btn-pill text-white shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/40 hover:brightness-110;
+    background-image: linear-gradient(135deg, hsl(var(--brand)), hsl(var(--brand-2)));
+  }
+  .btn-glass {
+    @apply btn-pill glass text-foreground hover:bg-white/80;
+  }
+  .btn-glass-dark {
+    @apply btn-pill glass-dark text-white hover:bg-white/20;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-primary glass;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl;
+    line-height: 1.12;
+  }
+  .section-lead {
+    @apply mx-auto mt-5 max-w-2xl text-lg text-muted-foreground md:text-xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(120deg, hsl(var(--brand)) 0%, hsl(var(--brand-2)) 55%, hsl(var(--brand-3)) 100%);
+  }
+}
+
+@layer utilities {
+  /* Ambient aurora behind glass surfaces */
+  .aurora {
+    position: relative;
+    isolation: isolate;
+  }
+  .aurora::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40% 35% at 12% 18%, hsl(156 80% 70% / 0.35), transparent 70%),
+      radial-gradient(35% 30% at 88% 12%, hsl(190 90% 70% / 0.32), transparent 70%),
+      radial-gradient(45% 40% at 78% 88%, hsl(84 80% 70% / 0.25), transparent 70%),
+      radial-gradient(35% 35% at 20% 90%, hsl(210 90% 75% / 0.22), transparent 70%);
+  }
+
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .no-reveal .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Home opening */
+  .parallax {
+    transform: translate3d(calc(var(--px, 0) * var(--depth)), calc(var(--py, 0) * var(--depth) * 0.6), 0);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes ride-in {
+    from { opacity: 0; transform: translateX(16%) rotate(-1.5deg); }
+    60% { opacity: 1; }
+    to { opacity: 1; transform: none; }
+  }
+  .ride-in {
+    animation: ride-in 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.22));
+  }
+  @keyframes hero-word {
+    from { opacity: 0; transform: translateY(18%) scale(0.94); }
+  }
+  .hero-word {
+    animation: hero-word 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0.85;
+  }
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(28px); }
+  }
+  .hero-rise {
+    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  .marquee {
+    animation: marquee 45s linear infinite;
+  }
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes page-in {
+    from { opacity: 0; }
+  }
+  .page-in {
+    animation: page-in 0.45s ease-out;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}

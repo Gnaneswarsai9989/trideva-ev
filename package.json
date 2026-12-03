@@ -1,0 +1,20 @@
+{
+  "name": "trideva-ev",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Trideva EV website (React frontend) + admin API (Express/MongoDB backend)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -k -n backend,frontend -c green,cyan \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "seed:content": "npm --prefix backend run seed:content",
+    "seed:catalog": "npm --prefix backend run seed:catalog",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
