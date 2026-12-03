@@ -11,10 +11,14 @@
     "seed": "npm --prefix backend run seed",
     "seed:content": "npm --prefix backend run seed:content",
     "seed:catalog": "npm --prefix backend run seed:catalog",
-    "build": "npm --prefix frontend run build",
-    "start": "npm --prefix backend start"
+    "build": "npm --prefix backend install --omit=dev && npm --prefix frontend install --include=dev && npm --prefix frontend run build",
+    "start": "node server.js"
   },
   "devDependencies": {
     "concurrently": "^10.0.7"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
   }
 }
