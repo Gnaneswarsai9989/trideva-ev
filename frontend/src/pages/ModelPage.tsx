@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Check } from "lucide-react";
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import { ColorSwatches, ProductStage } from "@/components/product/ProductStage";
-import { api, ApiError, assetUrl } from "@/lib/api";
+import { api, ApiError, assetUrl, bootData, catalogSrcSet } from "@/lib/api";
 import { formatINR } from "@/lib/site";
 import { usePageTitle } from "@/hooks/use-site";
 import { SPEC_LABELS, type Product } from "@/lib/types";
@@ -56,7 +56,7 @@ function Model({ p }: { p: Product }) {
                     aria-pressed={i === shot}
                     className={cn("glass h-20 w-28 shrink-0 rounded-2xl p-1.5 transition", i === shot ? "ring-2 ring-foreground" : "opacity-70 hover:opacity-100")}
                   >
-                    <img src={assetUrl(src)} alt="" className="h-full w-full object-contain" />
+                    <img src={assetUrl(src)} srcSet={catalogSrcSet(src)} sizes="112px" alt="" className="h-full w-full object-contain" />
                   </button>
                 ))}
               </div>
@@ -141,7 +141,7 @@ function Model({ p }: { p: Product }) {
             <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-6">
               {p.gallery.map((g, i) => (
                 <figure key={g.image} className={cn("glass overflow-hidden rounded-4xl p-2", i < 2 ? "lg:col-span-3" : "lg:col-span-2", i === 0 && "col-span-2")}>
-                  <img src={assetUrl(g.image)} alt={t(g.caption) || p.name} loading="lazy" className="aspect-[4/3] w-full rounded-[1.6rem] object-cover" />
+                  <img src={assetUrl(g.image)} srcSet={catalogSrcSet(g.image)} sizes="(min-width: 1024px) 50vw, 100vw" alt={t(g.caption) || p.name} loading="lazy" className="aspect-[4/3] w-full rounded-[1.6rem] object-cover" />
                   {g.caption && <figcaption className="px-3 pb-1.5 pt-3 text-sm font-medium">{t(g.caption)}</figcaption>}
                 </figure>
               ))}
@@ -159,6 +159,8 @@ export default function ModelPage() {
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["public-products", slug],
     queryFn: () => api<{ product: Product }>(`/products/${encodeURIComponent(slug)}`).then((r) => r.product),
+    initialData: () => (bootData.products as Product[] | undefined)?.find((x) => x.slug === slug),
+    staleTime: 60_000,
   });
   usePageTitle(data?.name ?? "Models");
 

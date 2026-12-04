@@ -1,11 +1,11 @@
 import { useI18n } from "@/i18n";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Mail, MapPin, Navigation, Phone, Play, Plus, Search, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import { useContent } from "@/hooks/use-site";
 import { usePublicProducts } from "@/hooks/use-products";
-import { assetUrl } from "@/lib/api";
+import { assetUrl, catalogSrcSet } from "@/lib/api";
 import { SPEC_LABELS } from "@/lib/types";
 import { telHref, type GalleryImage } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -14,13 +14,39 @@ import heroVideo from "@/assets/trideva2.mp4";
 import filmVideo from "@/assets/TRIDEVA.mp4";
 
 // ── Brand film ──────────────────────────────────────────
+function LazyVideo({ src }: { src: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return setNear(true);
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setNear(true), io.disconnect()), { rootMargin: "400px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    <video
+      ref={ref}
+      className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60"
+      src={near ? src : undefined}
+      autoPlay={!still}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden
+    />
+  );
+}
+
 export function Film() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   return (
     <section aria-label={t("Brand film")} className="container py-10">
       <div className="reveal relative isolate grid min-h-[60vh] place-items-center overflow-hidden rounded-5xl bg-black text-center text-white">
-        <video className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" src={heroVideo} autoPlay muted loop playsInline preload="metadata" aria-hidden />
+        <LazyVideo src={heroVideo} />
         <div className="p-8">
           <h2 className="text-2xl font-semibold tracking-tight md:text-4xl">{t("See Trideva in motion.")}</h2>
           <button className="btn-pill mt-8 bg-white px-7 text-foreground hover:bg-white/90" onClick={() => setOpen(true)}>
@@ -141,7 +167,7 @@ export function Gallery({ home }: { home?: boolean }) {
                 tileSpan(i, items.length)
               )}
             >
-              <img src={assetUrl(g.image)} alt="" loading="lazy" className={cn("h-full w-full transition-transform duration-700 group-hover:scale-105", g.fit === "contain" ? "object-contain p-3" : "object-cover")} />
+              <img src={assetUrl(g.image)} srcSet={catalogSrcSet(g.image)} sizes="(min-width: 768px) 25vw, 50vw" alt="" loading="lazy" className={cn("h-full w-full transition-transform duration-700 group-hover:scale-105", g.fit === "contain" ? "object-contain p-3" : "object-cover")} />
               {g.title && <span className="glass-strong absolute bottom-3 left-3 rounded-full px-3 py-1 text-xs font-medium sm:text-sm">{t(g.title)}</span>}
             </button>
           ))}
@@ -234,7 +260,7 @@ export function Testimonials() {
               </div>
               <blockquote className="mt-4 flex-1 text-lg leading-relaxed">{tm.text}</blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                {tm.image && <img src={assetUrl(tm.image)} alt="" className="h-12 w-12 rounded-full object-cover" />}
+                {tm.image && <img src={assetUrl(tm.image)} loading="lazy" decoding="async" width={48} height={48} alt="" className="h-12 w-12 rounded-full object-cover" />}
                 <div>
                   <div className="font-semibold">{tm.name}</div>
                   <div className="text-sm text-muted-foreground">{[tm.city, tm.product].filter(Boolean).join(" · ")}</div>

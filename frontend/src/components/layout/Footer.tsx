@@ -5,7 +5,7 @@ import { SITE_NAME, telHref } from "@/lib/site";
 import { useSettings } from "@/hooks/use-site";
 import { usePublicProducts } from "@/hooks/use-products";
 import { NAV } from "./Navbar";
-import logo from "@/assets/ev-logo-removebg-preview.png";
+import logo from "@/assets/logo-96.webp";
 
 export default function Footer() {
   const { t } = useI18n();

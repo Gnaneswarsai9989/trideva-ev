@@ -1,6 +1,6 @@
 import { useI18n } from "@/i18n";
 import { Camera } from "lucide-react";
-import { assetUrl } from "@/lib/api";
+import { assetUrl, catalogSrcSet } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { ProductColor } from "@/lib/types";
 
@@ -34,6 +34,8 @@ export function ProductStage({
         <img
           key={src}
           src={assetUrl(src)}
+          srcSet={catalogSrcSet(src)}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           alt={alt}
           loading={eager ? "eager" : "lazy"}
           className={cn("relative h-full w-full object-contain animate-in fade-in duration-500", imgClassName)}

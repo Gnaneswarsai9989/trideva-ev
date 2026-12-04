@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import LanguageSwitcher from "./LanguageSwitcher";
-import logo from "@/assets/ev-logo-removebg-preview.png";
+import logo from "@/assets/logo-96.webp";
 
 export const NAV = [
   { to: "/", label: "Home" },

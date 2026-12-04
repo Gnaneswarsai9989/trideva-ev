@@ -47,4 +47,15 @@ export const assetUrl = (src?: string) => {
   return `${API_BASE}${src.startsWith("/") ? "" : "/"}${src}`;
 };
 
+/** Data the server embeds in the page (production), so the first view needs no API calls. */
+export const bootData = (typeof window !== "undefined" && (window as unknown as { __TRIDEVA__?: Record<string, unknown> }).__TRIDEVA__) || {};
+
+/** Smaller copies exist for the bundled catalogue photos; let the browser pick by screen size. */
+export const catalogSrcSet = (src?: string) => {
+  const m = src?.match(/^(\/uploads\/catalog\/[\w-]+?)(?<!-sm)\.webp$/);
+  if (!m) return undefined;
+  const full = /^\/uploads\/catalog\/detail-/.test(src!) ? 1200 : 1400;
+  return `${assetUrl(`${m[1]}-sm.webp`)} ${full / 2}w, ${assetUrl(src)} ${full}w`;
+};
+
 export const downloadUrl = (path: string) => `${API_BASE}/api${path}`;

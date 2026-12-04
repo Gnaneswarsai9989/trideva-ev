@@ -6,7 +6,7 @@ import { usePublicProducts } from "@/hooks/use-products";
 import { useSettings } from "@/hooks/use-site";
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import { ColorSwatches } from "@/components/product/ProductStage";
-import { assetUrl } from "@/lib/api";
+import { assetUrl, catalogSrcSet } from "@/lib/api";
 import { SPEC_LABELS } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -64,9 +64,16 @@ export default function Hero() {
 
   // Load the other colours up front so switching never flashes.
   useEffect(() => {
-    model?.shots.forEach((c) => {
-      new Image().src = assetUrl(c.images[0]);
-    });
+    const preload = () =>
+      model?.shots.forEach((c) => {
+        const img = new Image();
+        img.sizes = "(min-width: 1280px) 60vw, 100vw";
+        img.srcset = catalogSrcSet(c.images[0]) ?? "";
+        img.src = assetUrl(c.images[0]);
+      });
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+    if (document.readyState === "complete") (idle ? idle(preload) : setTimeout(preload, 1500));
+    else window.addEventListener("load", () => setTimeout(preload, 1500), { once: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [model?._id]);
 
@@ -95,11 +102,10 @@ export default function Hero() {
           <div className="parallax" style={{ ["--depth" as string]: "-14px" }}>
             <span
               key={model._id}
-              className="hero-word inline-block font-extrabold uppercase leading-[0.85] tracking-[-0.06em] text-white"
+              data-word={model.name}
+              className="hero-word inline-block before:content-[attr(data-word)] font-extrabold uppercase leading-[0.85] tracking-[-0.06em] text-white"
               style={{ fontSize: `min(20rem, 32svh, ${Math.round(102 / Math.max(5, model.name.length))}vw)` }}
-            >
-              {model.name}
-            </span>
+            />
           </div>
         </div>
       )}
@@ -113,6 +119,9 @@ export default function Hero() {
               <img
                 key={model._id + color.name}
                 src={assetUrl(color.images[0])}
+                srcSet={catalogSrcSet(color.images[0])}
+                sizes="(min-width: 1280px) 60vw, 100vw"
+                fetchPriority="high"
                 alt={t("Trideva {model} in {color}", { model: model.name, color: t(color.name) })}
                 className="ride-in relative h-full w-full object-contain"
               />
@@ -162,7 +171,7 @@ export default function Hero() {
                       setMi(i);
                       setCi(0);
                     }}
-                    className={cn("rounded-full px-5 py-2 text-sm font-semibold transition", m._id === model._id ? "bg-white shadow-sm" : "text-foreground/65 hover:text-foreground")}
+                    className={cn("rounded-full px-5 py-2 text-sm font-semibold transition", m._id === model._id ? "bg-white shadow-sm" : "text-foreground/80 hover:text-foreground")}
                   >
                     {m.name}
                   </button>

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { usePublicProducts } from "@/hooks/use-products";
-import { assetUrl } from "@/lib/api";
+import { assetUrl, catalogSrcSet } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 /** The scooter turns through its angles while its features change as you scroll. */
@@ -86,6 +86,8 @@ export default function ScrollStory() {
               <img
                 key={i}
                 src={assetUrl(color.images[i % color.images.length])}
+                srcSet={catalogSrcSet(color.images[i % color.images.length])}
+                sizes="(min-width: 1024px) 55vw, 100vw"
                 alt={i === step ? t("Trideva {model} in {color}", { model: model.name, color: t(color.name) }) : ""}
                 aria-hidden={i !== step}
                 loading="lazy"

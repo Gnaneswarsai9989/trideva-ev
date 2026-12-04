@@ -22,7 +22,7 @@ function ProductCard({ p }: { p: Product }) {
 
   return (
     <article className="glass glass-hover group flex flex-col overflow-hidden rounded-4xl p-2.5">
-      <Link to={`/models/${p.slug}`} aria-label={t("View {name}", { name: p.name })} className="relative block rounded-[1.6rem]">
+      <Link to={`/models/${p.slug}`} className="relative block rounded-[1.6rem]">
         <ProductStage
           src={src}
           alt={[p.name, t(color?.name)].filter(Boolean).join(", ")}

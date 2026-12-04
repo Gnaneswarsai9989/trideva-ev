@@ -7,7 +7,7 @@ import { api, ApiError, assetUrl } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { EnquiryType } from "@/lib/types";
 import type { EnquiryIntent } from "./EnquiryProvider";
-import logo from "@/assets/ev-logo-removebg-preview.png";
+import logo from "@/assets/logo-96.webp";
 
 const TYPES: { value: EnquiryType; label: string }[] = [
   { value: "general", label: "General" },
