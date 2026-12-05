@@ -15,7 +15,19 @@ const TYPES: { value: EnquiryType; label: string }[] = [
   { value: "test-ride", label: "Test ride" },
   { value: "dealership", label: "Dealership" },
   { value: "product", label: "Product" },
+  { value: "b2b", label: "B2B" },
+  { value: "battery", label: "Battery" },
 ];
+
+/** Only offered when the form is opened for them (product page, B2B page, Batteries page). */
+const CONTEXTUAL: EnquiryType[] = ["product", "b2b", "battery"];
+const BUSINESS: EnquiryType[] = ["dealership", "b2b", "battery"];
+
+const PLACEHOLDER: Partial<Record<EnquiryType, string>> = {
+  "test-ride": "Preferred date and time",
+  b2b: "Model, quantity and where you need them",
+  battery: "Capacity, voltage, quantity and what it's for",
+};
 
 const empty = { name: "", email: "", phone: "", dealershipName: "", city: "", address: "", message: "" };
 
@@ -129,7 +141,7 @@ export default function EnquiryDialog({ open, onOpenChange, intent }: Props) {
 
               <div className="pt-5">
               <div className="inline-flex w-full rounded-full bg-black/[0.05] p-1" role="radiogroup" aria-label={t("Enquiry type")}>
-                {TYPES.filter((ty) => ty.value !== "product" || intent.product).map((ty) => (
+                {TYPES.filter((ty) => !CONTEXTUAL.includes(ty.value) || ty.value === intent.type || (ty.value === "product" && intent.product)).map((ty) => (
                   <button
                     key={ty.value}
                     type="button"
@@ -155,8 +167,8 @@ export default function EnquiryDialog({ open, onOpenChange, intent }: Props) {
               </div>
               {field("email", "Email", { required: true, type: "email", autoComplete: "email", placeholder: "you@example.com" })}
               <div className="grid gap-4 sm:grid-cols-2">
-                {type === "dealership"
-                  ? field("dealershipName", "Business / dealership", { required: true, placeholder: t("Company name") })
+                {BUSINESS.includes(type)
+                  ? field("dealershipName", type === "dealership" ? "Business / dealership" : "Company", { required: type !== "battery", placeholder: t("Company name") })
                   : null}
                 {field("city", "City", { autoComplete: "address-level2", placeholder: "Nellore" })}
               </div>
@@ -169,7 +181,7 @@ export default function EnquiryDialog({ open, onOpenChange, intent }: Props) {
                   value={form.message}
                   onChange={set("message")}
                   disabled={submitting}
-                  placeholder={type === "test-ride" ? t("Preferred date and time") : t("How can we help?")}
+                  placeholder={t(PLACEHOLDER[type] ?? "How can we help?")}
                 />
               </label>
 

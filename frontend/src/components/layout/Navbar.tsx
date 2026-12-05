@@ -15,6 +15,8 @@ export const NAV = [
   { to: "/technology", label: "Technology" },
   { to: "/gallery", label: "Gallery" },
   { to: "/about", label: "About" },
+  { to: "/b2b", label: "B2B" },
+  { to: "/batteries", label: "Batteries" },
   { to: "/dealers", label: "Dealers" },
   { to: "/contact", label: "Contact" },
 ];
@@ -52,7 +54,7 @@ export default function Navbar() {
                 end={l.to === "/"}
                 className={({ isActive }) =>
                   cn(
-                    "block rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                    "block whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3.5",
                     isActive ? "bg-foreground/[0.07] text-foreground" : "text-foreground/65 hover:text-foreground"
                   )
                 }
@@ -65,7 +67,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-1">
           <LanguageSwitcher />
-          <button onClick={testRide} className="hidden rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-foreground/85 active:scale-95 sm:inline-flex">
+          <button onClick={testRide} className="hidden rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-foreground/85 active:scale-95 sm:inline-flex lg:hidden xl:inline-flex">
             {t("Book a test ride")}
           </button>
           <button

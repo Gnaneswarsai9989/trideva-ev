@@ -22,7 +22,7 @@ export async function create(req, res) {
       ["Email", enquiry.email],
       ["Model", enquiry.productName],
       ["Colour", enquiry.color],
-      ["Dealership", enquiry.dealershipName],
+      [enquiry.type === "dealership" ? "Dealership" : "Company", enquiry.dealershipName],
       ["City", enquiry.city],
       ["Address", enquiry.address],
       ["Message", enquiry.message],

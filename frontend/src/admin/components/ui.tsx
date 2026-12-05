@@ -31,6 +31,8 @@ export const TYPE_LABEL: Record<EnquiryType, string> = {
   dealership: "Dealership",
   "test-ride": "Test ride",
   general: "General",
+  b2b: "B2B",
+  battery: "Battery",
 };
 
 export function StatusBadge({ status }: { status: EnquiryStatus }) {

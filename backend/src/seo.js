@@ -64,6 +64,8 @@ const NAV = [
   ["/technology", "Technology"],
   ["/gallery", "Gallery"],
   ["/about", "About"],
+  ["/b2b", "B2B"],
+  ["/batteries", "Batteries"],
   ["/dealers", "Dealers"],
   ["/contact", "Contact"],
 ];
@@ -207,6 +209,8 @@ function page(req, data) {
     "/technology": ["Technology and features", `Ride features on Trideva electric scooters: ${FEATURES}`, `<h1>Smart where it counts</h1><p>${esc(FEATURES)}</p><p>Tubeless tyres, adjustable rear shocks, front disc and rear drum brakes, PU paint and six colours for each model.</p>`],
     "/gallery": ["Gallery", "Photos of the Trideva StormX and Gravix electric scooters in every colour, plus close-ups of the details.", `<h1>Gallery</h1><p>Every angle, every colour, every detail.</p>`],
     "/about": ["About us", ABOUT, `<h1>About Trideva</h1><p>${esc(ABOUT)}</p><p>Our name draws from the three supreme powers in Hinduism (Brahma, Vishnu and Shiva), standing for creation, preservation and transformation.</p>`],
+    "/b2b": ["B2B and business orders", "Trideva for business: electric scooter fleet orders, corporate mobility, distribution, export and lithium-ion battery supply, direct from the maker in Nellore.", `<h1>Trideva for business</h1><p>Fleet orders, corporate mobility, distribution and battery supply, direct from the maker.</p><ul><li>Delivery and fleets</li><li>Companies and institutions</li><li>Distributors</li><li>Export</li><li>Lithium-ion battery packs for vehicle makers</li></ul>`],
+    "/batteries": ["Lithium-ion batteries, 1.2 kWh to 6 kWh", "Trideva manufactures lithium-ion battery packs from 1.2 kWh to 6 kWh for electric vehicles. Bulk and custom orders on request.", `<h1>Lithium-ion batteries</h1><p>We manufacture lithium-ion battery packs from 1.2 kWh to 6 kWh, for our scooters and for your business. Bulk and custom orders on request.</p>`],
     "/dealers": ["Dealers and dealerships", "Find a Trideva electric scooter dealer near you, or apply to become a Trideva dealer in your city.", `<h1>Dealers</h1><p>Find a Trideva dealer near you, or bring the brand to your own city.</p>`],
     "/contact": ["Contact us", `Contact ${SITE} in Nellore, Andhra Pradesh: call ${s.phones[0] || ""}${s.email ? ` or email ${s.email}` : ""}.`, `<h1>Let's talk</h1>${contactHtml(s)}${faqHtml(faqs)}`],
   }[p];
@@ -334,7 +338,8 @@ export function createSeo(distDir) {
         s.email ? `- Email: ${s.email}` : "",
         `- Address: ${s.addressLines.join(", ")}`,
         `- Hours: ${s.hours}`,
-        "- Test rides and dealership enquiries: use the forms on the website.",
+        "- Test rides, dealership, B2B and battery enquiries: use the forms on the website.",
+        "- Lithium-ion battery packs from 1.2 kWh to 6 kWh are manufactured by Trideva.",
         ...(faqs.length ? ["", "## FAQ", ...faqs.flatMap((f) => ["", `**${f.question}**`, f.answer])] : []),
         "",
       ].filter((l) => l !== "");

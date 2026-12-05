@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 export const ENQUIRY_STATUSES = ["new", "contacted", "qualified", "converted", "closed"];
-export const ENQUIRY_TYPES = ["product", "dealership", "test-ride", "general"];
+export const ENQUIRY_TYPES = ["product", "dealership", "test-ride", "general", "b2b", "battery"];
 
 const noteSchema = new mongoose.Schema(
   {

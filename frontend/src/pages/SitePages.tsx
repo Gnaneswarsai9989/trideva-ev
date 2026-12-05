@@ -7,6 +7,7 @@ import Contact from "@/components/sections/Contact";
 import { Compare, Dealers, FaqList, Film, Gallery, Testimonials } from "@/components/sections/More";
 import ScrollStory, { FeatureMarquee } from "@/components/sections/ScrollStory";
 import { PageHero } from "@/components/sections/shared";
+import { B2B, Batteries } from "@/components/sections/Business";
 import { usePageTitle } from "@/hooks/use-site";
 import { assetUrl, cdnImage } from "@/lib/api";
 
@@ -86,6 +87,28 @@ export function DealersPage() {
     <>
       <PageHero title={t("Dealers")} lead={t("Find a Trideva dealer near you, or bring the brand to your own city.")} image={photo("haze-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Haze Blue") })} tint="#4f7fb5" />
       <Dealers />
+    </>
+  );
+}
+
+export function B2BPage() {
+  const { t } = useI18n();
+  usePageTitle("B2B");
+  return (
+    <>
+      <PageHero title={t("Trideva for business.")} lead={t("Fleet orders, corporate mobility, distribution and battery supply, direct from the maker.")} image={photo("new-royal-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("New Royal Blue") })} tint="#16338f" />
+      <B2B />
+    </>
+  );
+}
+
+export function BatteriesPage() {
+  const { t } = useI18n();
+  usePageTitle("Batteries");
+  return (
+    <>
+      <PageHero title={t("Lithium-ion batteries.")} lead={t("We manufacture lithium-ion battery packs from 1.2 kWh to 6 kWh, for our scooters and for your business.")} tint="#0f6f69" />
+      <Batteries />
     </>
   );
 }

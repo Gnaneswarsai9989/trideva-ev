@@ -51,7 +51,7 @@ export type Product = {
 export const ENQUIRY_STATUSES = ["new", "contacted", "qualified", "converted", "closed"] as const;
 export type EnquiryStatus = (typeof ENQUIRY_STATUSES)[number];
 
-export const ENQUIRY_TYPES = ["product", "dealership", "test-ride", "general"] as const;
+export const ENQUIRY_TYPES = ["product", "dealership", "test-ride", "general", "b2b", "battery"] as const;
 export type EnquiryType = (typeof ENQUIRY_TYPES)[number];
 
 export type Enquiry = {
