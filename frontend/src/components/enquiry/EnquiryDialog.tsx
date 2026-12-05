@@ -3,11 +3,12 @@ import { useEffect, useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { api, ApiError, assetUrl } from "@/lib/api";
+import { api, ApiError, assetUrl, cdnImage } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { EnquiryType } from "@/lib/types";
 import type { EnquiryIntent } from "./EnquiryProvider";
-import logo from "@/assets/logo-96.webp";
+
+const logo = assetUrl(cdnImage("site/logo-96.webp"));
 
 const TYPES: { value: EnquiryType; label: string }[] = [
   { value: "general", label: "General" },

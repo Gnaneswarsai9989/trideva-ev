@@ -8,9 +8,9 @@ import { Compare, Dealers, FaqList, Film, Gallery, Testimonials } from "@/compon
 import ScrollStory, { FeatureMarquee } from "@/components/sections/ScrollStory";
 import { PageHero } from "@/components/sections/shared";
 import { usePageTitle } from "@/hooks/use-site";
-import { assetUrl } from "@/lib/api";
+import { assetUrl, cdnImage } from "@/lib/api";
 
-const photo = (n: string) => assetUrl(`/uploads/catalog/${n}.webp`);
+const photo = (n: string) => assetUrl(cdnImage(`catalog/${n}.webp`));
 
 export function HomePage() {
   usePageTitle();

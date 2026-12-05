@@ -11,6 +11,12 @@ export function uploadImages(req, res) {
   res.status(201).json({ urls: req.files.map((f) => f.url) });
 }
 
+/** Admin: upload one video (e.g. the brand film) and get its URL back. */
+export function uploadVideo(req, res) {
+  if (!req.file) throw new AppError("No video was uploaded", 400);
+  res.status(201).json({ url: req.file.url });
+}
+
 /** Public: active products only. */
 export async function listPublic(_req, res) {
   const products = await Product.find({ isActive: true }).sort({ sortOrder: 1, createdAt: -1 });

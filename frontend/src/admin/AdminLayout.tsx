@@ -9,7 +9,9 @@ import { cn } from "@/lib/utils";
 import { api } from "@/lib/api";
 import { useAuth } from "./AuthProvider";
 import { Spinner } from "./components/ui";
-import logo from "@/assets/ev-logo-removebg-preview.png";
+import { assetUrl, cdnImage } from "@/lib/api";
+
+const logo = assetUrl(cdnImage("site/ev-logo.png"));
 
 type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean; badge?: "messages"; adminOnly?: boolean };
 

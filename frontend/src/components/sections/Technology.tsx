@@ -1,10 +1,10 @@
 import { useI18n } from "@/i18n";
 import { KeyRound, Lightbulb, Mountain, ParkingCircle, Plug, Undo2, Gauge, CircleDot, Paintbrush, Waves, Disc3, Palette } from "lucide-react";
-import { assetUrl, catalogSrcSet } from "@/lib/api";
+import { assetUrl, catalogSrcSet, cdnImage } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { SectionHeader } from "./shared";
 
-const c = (n: string) => assetUrl(`/uploads/catalog/${n}.webp`);
+const c = (n: string) => cdnImage(`catalog/${n}.webp`);
 
 const photos = [
   { src: c("detail-led"), title: "LED lights", text: "Bright LED lighting up front on both models." },
@@ -37,7 +37,7 @@ function Photos({ short }: { short?: boolean }) {
     <div className={cn("grid gap-4 sm:grid-cols-2", short ? "lg:grid-cols-4" : "lg:grid-cols-2")}>
       {photos.map((p) => (
         <figure key={p.title} className={cn("reveal group relative overflow-hidden rounded-4xl bg-foreground", short ? "aspect-[3/4]" : "aspect-[4/3]")}>
-          <img src={p.src} srcSet={catalogSrcSet(p.src.replace(/^https?:\/\/[^/]+/, ""))} sizes="(min-width: 1024px) 25vw, 50vw" alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img src={assetUrl(p.src)} srcSet={catalogSrcSet(p.src)} sizes="(min-width: 1024px) 25vw, 50vw" alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           <figcaption className="absolute inset-x-3 bottom-3 rounded-3xl border border-white/15 bg-black/55 p-5 text-white backdrop-blur-xl">
             <div className="text-lg font-semibold">{t(p.title)}</div>
             <p className="mt-1 text-sm text-white/80">{t(p.text)}</p>

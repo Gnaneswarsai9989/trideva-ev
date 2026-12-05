@@ -3,7 +3,7 @@ import { CONTENT } from "../models/content.js";
 import { getSettings, Setting } from "../models/Setting.js";
 import { AppError } from "../utils/AppError.js";
 import { validate } from "../middleware/validate.js";
-import { removeUnusedImages, pingCloudinary } from "../utils/images.js";
+import { removeUnusedImages, pingCloudinary, SETTING_MEDIA } from "../utils/images.js";
 import { sendMail } from "../utils/mailer.js";
 import { env } from "../config/env.js";
 
@@ -54,8 +54,9 @@ export async function readSettings(_req, res) {
 }
 
 export async function saveSettings(req, res) {
-  await getSettings();
+  const before = await getSettings();
   await Setting.updateOne({ key: "site" }, { $set: req.body }, { runValidators: true });
+  await removeUnusedImages(SETTING_MEDIA.filter((k) => k in req.body && req.body[k] !== before[k]).map((k) => before[k]));
   await readSettings(req, res);
 }
 

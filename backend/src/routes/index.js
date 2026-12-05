@@ -2,7 +2,7 @@ import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 import { validate } from "../middleware/validate.js";
-import { upload } from "../middleware/upload.js";
+import { upload, uploadVideo } from "../middleware/upload.js";
 import * as v from "../utils/validators.js";
 import * as auth from "../controllers/auth.controller.js";
 import * as products from "../controllers/product.controller.js";
@@ -56,6 +56,7 @@ admin.use(requireAuth, requireRole("admin", "editor"));
 admin.get("/stats", stats.overview);
 
 admin.post("/uploads", upload.array("images", 10), storeImages, products.uploadImages);
+admin.post("/uploads/video", uploadVideo.single("video"), storeImages, products.uploadVideo);
 
 admin.get("/products", products.listAdmin);
 admin.post("/products", upload.single("imageFile"), validate(v.productSchema), storeImages, products.create);

@@ -5,7 +5,9 @@ import { SITE_NAME, telHref } from "@/lib/site";
 import { useSettings } from "@/hooks/use-site";
 import { usePublicProducts } from "@/hooks/use-products";
 import { NAV } from "./Navbar";
-import logo from "@/assets/logo-96.webp";
+import { assetUrl, cdnImage } from "@/lib/api";
+
+const logo = assetUrl(cdnImage("site/logo-96.webp"));
 
 export default function Footer() {
   const { t } = useI18n();

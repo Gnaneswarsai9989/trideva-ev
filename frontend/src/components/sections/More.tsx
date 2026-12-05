@@ -3,15 +3,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Mail, MapPin, Navigation, Phone, Play, Plus, Search, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
-import { useContent } from "@/hooks/use-site";
+import { useContent, useSettings } from "@/hooks/use-site";
 import { usePublicProducts } from "@/hooks/use-products";
-import { assetUrl, catalogSrcSet } from "@/lib/api";
+import { assetUrl, catalogSrcSet, cdnImage } from "@/lib/api";
 import { SPEC_LABELS } from "@/lib/types";
 import { telHref, type GalleryImage } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { SectionHeader } from "./shared";
 import heroVideo from "@/assets/trideva2.mp4";
-import filmVideo from "@/assets/TRIDEVA.mp4";
+import filmVideoAsset from "@/assets/TRIDEVA.mp4";
 
 // ── Brand film ──────────────────────────────────────────
 function LazyVideo({ src }: { src: string }) {
@@ -43,10 +43,13 @@ function LazyVideo({ src }: { src: string }) {
 export function Film() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  const { filmPreview, filmVideo } = useSettings();
+  const preview = filmPreview ? assetUrl(filmPreview) : heroVideo;
+  const film = filmVideo ? assetUrl(filmVideo) : filmVideoAsset;
   return (
     <section aria-label={t("Brand film")} className="container py-10">
       <div className="reveal relative isolate grid min-h-[60vh] place-items-center overflow-hidden rounded-5xl bg-black text-center text-white">
-        <LazyVideo src={heroVideo} />
+        <LazyVideo src={preview} />
         <div className="p-8">
           <h2 className="text-2xl font-semibold tracking-tight md:text-4xl">{t("See Trideva in motion.")}</h2>
           <button className="btn-pill mt-8 bg-white px-7 text-foreground hover:bg-white/90" onClick={() => setOpen(true)}>
@@ -57,7 +60,7 @@ export function Film() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-[calc(100vw-1.5rem)] overflow-hidden border-white/10 bg-black p-0 sm:max-w-5xl [&>button]:bg-white/80 [&>button]:opacity-100">
           <DialogTitle className="sr-only">{t("Trideva brand film")}</DialogTitle>
-          {open && <video src={filmVideo} className="aspect-video w-full" controls autoPlay playsInline />}
+          {open && <video src={film} className="aspect-video w-full" controls autoPlay playsInline />}
         </DialogContent>
       </Dialog>
     </section>
@@ -198,7 +201,7 @@ export function Dealers({ home }: { home?: boolean }) {
   const cta = (
     <div className="reveal relative isolate overflow-hidden rounded-5xl bg-[#0d1216] px-7 py-14 text-white md:px-14 md:py-20">
       <div aria-hidden className="absolute -right-24 top-0 -z-10 h-full w-2/3 bg-emerald-500/25 blur-[90px]" />
-      <img src={assetUrl("/uploads/catalog/metallic-grey-1.webp")} alt="" loading="lazy" className="pointer-events-none absolute -bottom-4 right-0 -z-10 hidden w-[46%] lg:block" />
+      <img src={assetUrl(cdnImage("catalog/metallic-grey-1.webp"))} alt="" loading="lazy" className="pointer-events-none absolute -bottom-4 right-0 -z-10 hidden w-[46%] lg:block" />
       <div className="max-w-xl">
         <h2 className="text-2xl font-semibold tracking-tight md:text-4xl">{t("Bring Trideva to your city.")}</h2>
         <p className="mt-5 text-lg text-white/75">{t("Tell us about your business and location. Our team will get in touch to discuss a dealership.")}</p>

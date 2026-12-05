@@ -147,16 +147,28 @@ function heroImage(products) {
   const shots = products.map((x) => (x.colors || []).filter((c) => c.images?.length)).find((s) => s.length);
   const src = shots?.[1 % shots.length]?.images[0];
   if (!src) return null;
+  // Keep in sync with catalogSrcSet() in frontend/src/lib/api.ts.
+  const c = src.match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(v\d+\/.+)$/);
+  if (c) {
+    const at = (w) => `${c[1]}f_auto,q_auto,c_limit,w_${w}/${c[2]}`;
+    return { src: `${c[1]}f_auto,q_auto/${c[2]}`, srcset: `${at(700)} 700w, ${at(1400)} 1400w`, sizes: "(min-width: 1280px) 60vw, 100vw" };
+  }
   const m = src.match(/^(\/uploads\/catalog\/[\w-]+)\.webp$/);
   return { src, srcset: m && !m[1].endsWith("-sm") ? `${m[1]}-sm.webp 700w, ${src} 1400w` : "", sizes: "(min-width: 1280px) 60vw, 100vw" };
 }
+
+// Share image: on Cloudinary once npm run migrate:cloudinary has run, else frontend/public.
+// Kept as JPG (no f_auto) since some social sites can't read WEBP/AVIF.
+const OG_IMAGE = env.cloudinary.enabled
+  ? `https://res.cloudinary.com/${env.cloudinary.cloudName}/image/upload/q_auto/trideva-ev/site/og-image.jpg`
+  : "/og-image.jpg";
 
 // ── Routes ───────────────────────────────────────────────
 function page(req, data) {
   const { products, faqs, settings: s } = data;
   const p = req.path.replace(/\/+$/, "") || "/";
   const names = products.map((x) => x.name).join(" and ") || "electric scooters";
-  const base = { image: "/og-image.jpg", ld: [orgLd(req, s)] };
+  const base = { image: OG_IMAGE, ld: [orgLd(req, s)] };
 
   if (p === "/")
     return {
@@ -228,8 +240,8 @@ export function createSeo(distDir) {
       const v =
         pg ||
         (admin
-          ? { title: `Admin | ${SITE}`, description: "Trideva admin console.", body: "<h1>Admin</h1>", image: "/og-image.jpg", ld: [] }
-          : { title: `Page not found | ${SITE}`, description: "This page doesn't exist.", body: "<h1>Page not found</h1>", image: "/og-image.jpg", ld: [] });
+          ? { title: `Admin | ${SITE}`, description: "Trideva admin console.", body: "<h1>Admin</h1>", image: OG_IMAGE, ld: [] }
+          : { title: `Page not found | ${SITE}`, description: "This page doesn't exist.", body: "<h1>Page not found</h1>", image: OG_IMAGE, ld: [] });
       const url = abs(req, req.path);
       const head = [
         `<title>${esc(v.title)}</title>`,

@@ -26,6 +26,9 @@ const settingSchema = new mongoose.Schema(
     facebook: S("https://www.facebook.com/share/1Be4dMYjwG/"),
     instagram: S("https://www.instagram.com/tridevaev?igsh=ZXgzOTRlNWdncjU1"),
     youtube: S("https://youtube.com/@tridevaev?si=gkgiPisakwcUYFBE"),
+    // Brand film on the home page. Empty uses the videos bundled with the website.
+    filmPreview: S(),
+    filmVideo: S(),
   },
   { timestamps: true, versionKey: false }
 );
@@ -37,6 +40,10 @@ export const getSettings = async () =>
   (await Setting.findOneAndUpdate({ key: "site" }, {}, { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }));
 
 const str = (max) => z.string().trim().max(max);
+const video = z.union([
+  str(1000).regex(/^(\/uploads\/[\w./-]+|https?:\/\/\S+)$/i, "Video must be an uploaded file or a web link"),
+  z.literal(""),
+]);
 const link = z.union([str(500).regex(/^https?:\/\/\S+$/i, "Links must start with https://"), z.literal("")]);
 
 export const settingsSchema = z
@@ -58,5 +65,7 @@ export const settingsSchema = z
     facebook: link,
     instagram: link,
     youtube: link,
+    filmPreview: video,
+    filmVideo: video,
   })
   .partial();

@@ -43,7 +43,7 @@ export function UploadTile({ onUploaded, label }: { onUploaded: (urls: string[])
     const files = Array.from(list ?? []);
     if (!files.length) return;
     if (files.length > 10) return toast.error("Upload up to 10 images at a time");
-    if (files.some((f) => f.size > 5 * 1024 * 1024)) return toast.error("Each image must be under 5 MB");
+    if (files.some((f) => f.size > 10 * 1024 * 1024)) return toast.error("Each image must be under 10 MB");
     setBusy(true);
     try {
       const fd = new FormData();

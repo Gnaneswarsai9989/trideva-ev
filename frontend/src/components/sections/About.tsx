@@ -1,9 +1,9 @@
 import { useI18n } from "@/i18n";
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe, Handshake, Leaf, Lightbulb, ShieldCheck } from "lucide-react";
-import { assetUrl } from "@/lib/api";
+import { assetUrl, cdnImage } from "@/lib/api";
 
-const c = (n: string) => assetUrl(`/uploads/catalog/${n}.webp`);
+const c = (n: string) => assetUrl(cdnImage(`catalog/${n}.webp`));
 
 const trinity = [
   { name: "Brahma", meaning: "Creation", text: "The first spark of an idea: engineering new mobility from the ground up." },

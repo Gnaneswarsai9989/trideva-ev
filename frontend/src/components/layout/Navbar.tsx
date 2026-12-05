@@ -5,7 +5,9 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import LanguageSwitcher from "./LanguageSwitcher";
-import logo from "@/assets/logo-96.webp";
+import { assetUrl, cdnImage } from "@/lib/api";
+
+const logo = assetUrl(cdnImage("site/logo-96.webp"));
 
 export const NAV = [
   { to: "/", label: "Home" },

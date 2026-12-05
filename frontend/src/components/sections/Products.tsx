@@ -9,7 +9,9 @@ import { usePublicProducts } from "@/hooks/use-products";
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import { formatINR } from "@/lib/site";
 import { SPEC_LABELS, type Product } from "@/lib/types";
-import fallbackImg from "@/assets/AI Bike.png";
+import { cdnImage } from "@/lib/api";
+
+const fallbackImg = cdnImage("site/ai-bike.png");
 
 function ProductCard({ p }: { p: Product }) {
   const { t } = useI18n();

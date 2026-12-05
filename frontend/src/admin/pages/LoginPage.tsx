@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Loader2, Lock } from "lucide-react";
 import { useAuth } from "../AuthProvider";
-import logo from "@/assets/ev-logo-removebg-preview.png";
+import { assetUrl, cdnImage } from "@/lib/api";
+
+const logo = assetUrl(cdnImage("site/ev-logo.png"));
 
 export default function LoginPage() {
   const { user, login } = useAuth();

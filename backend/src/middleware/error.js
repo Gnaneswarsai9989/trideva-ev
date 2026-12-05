@@ -23,6 +23,7 @@ export function errorHandler(err, _req, res, _next) {
     message = `Duplicate value for ${Object.keys(err.keyValue || {}).join(", ")}`;
   } else if (err.name === "MulterError") {
     status = 400;
+    if (err.code === "LIMIT_FILE_SIZE") message = "That file is too large";
   }
 
   if (status >= 500) console.error(err);

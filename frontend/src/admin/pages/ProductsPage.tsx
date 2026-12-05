@@ -133,7 +133,7 @@ function ProductDialog({ product, open, onOpenChange }: { product: Product | nul
 
   const pick = (f?: File) => {
     if (!f) return;
-    if (f.size > 5 * 1024 * 1024) return toast.error("Image must be under 5 MB");
+    if (f.size > 10 * 1024 * 1024) return toast.error("Image must be under 10 MB");
     setFile(f);
     setPreview(URL.createObjectURL(f));
   };
@@ -176,7 +176,7 @@ function ProductDialog({ product, open, onOpenChange }: { product: Product | nul
               ) : (
                 <span className="flex flex-col items-center gap-2 text-sm text-muted-foreground">
                   <ImagePlus className="h-7 w-7" /> Upload image
-                  <span className="text-xs">JPG, PNG, WEBP · max 5 MB</span>
+                  <span className="text-xs">JPG, PNG, WEBP · max 10 MB</span>
                 </span>
               )}
             </button>

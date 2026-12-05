@@ -9,7 +9,8 @@
     "start": "node src/index.js",
     "seed": "node src/utils/seed.js",
     "seed:content": "node src/utils/content.seed.js",
-    "seed:catalog": "node src/utils/catalog.js"
+    "seed:catalog": "node src/utils/catalog.js",
+    "migrate:cloudinary": "node src/utils/migrate-cloudinary.js"
   },
   "engines": {
     "node": ">=18"

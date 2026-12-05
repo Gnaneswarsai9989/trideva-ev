@@ -40,9 +40,21 @@ export async function api<T = unknown>(path: string, { body, headers, ...opts }:
   return data as T;
 }
 
-/** Resolve an image path stored by the API ("/uploads/x.jpg") or a full URL. */
+// An untransformed Cloudinary file: https://res.cloudinary.com/<cloud>/<image|video>/upload/(v123/)trideva-ev/...
+const CLOUDINARY = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/(?:image|video)\/upload\/)((?:v\d+\/)?trideva-ev\/.+)$/;
+const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "pbvnwxw1";
+
+/** A fixed website image on Cloudinary, e.g. cdnImage("catalog/haze-blue-2.webp") (uploaded by npm run migrate:cloudinary). */
+export const cdnImage = (path: string) => `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/trideva-ev/${path}`;
+
+/** Cloudinary URL with automatic format/quality and an optional max width. */
+export const cloudinaryAt = (src: string, width?: number) =>
+  src.replace(CLOUDINARY, `$1f_auto,q_auto${width ? `,c_limit,w_${width}` : ""}/$2`);
+
+/** Resolve an image or video path stored by the API ("/uploads/x.jpg") or a full URL. */
 export const assetUrl = (src?: string) => {
   if (!src) return "";
+  if (CLOUDINARY.test(src)) return cloudinaryAt(src);
   if (/^(https?:|data:|blob:)/.test(src)) return src;
   return `${API_BASE}${src.startsWith("/") ? "" : "/"}${src}`;
 };
@@ -50,8 +62,9 @@ export const assetUrl = (src?: string) => {
 /** Data the server embeds in the page (production), so the first view needs no API calls. */
 export const bootData = (typeof window !== "undefined" && (window as unknown as { __TRIDEVA__?: Record<string, unknown> }).__TRIDEVA__) || {};
 
-/** Smaller copies exist for the bundled catalogue photos; let the browser pick by screen size. */
+/** Smaller copies exist for the bundled catalogue photos (Cloudinary makes them on the fly); let the browser pick by screen size. */
 export const catalogSrcSet = (src?: string) => {
+  if (src && CLOUDINARY.test(src)) return `${cloudinaryAt(src, 700)} 700w, ${cloudinaryAt(src, 1400)} 1400w`;
   const m = src?.match(/^(\/uploads\/catalog\/[\w-]+?)(?<!-sm)\.webp$/);
   if (!m) return undefined;
   const full = /^\/uploads\/catalog\/detail-/.test(src!) ? 1200 : 1400;

@@ -16,6 +16,9 @@ export type SiteSettings = {
   facebook: string;
   instagram: string;
   youtube: string;
+  /** Brand film: short muted loop and the full film. Empty uses the bundled videos. */
+  filmPreview: string;
+  filmVideo: string;
 };
 
 export const SITE_NAME = "Trideva EV Industries";
@@ -36,6 +39,8 @@ export const defaultSettings: SiteSettings = {
   lat: 14.455508,
   lng: 80.050677,
   mapsLink: "https://maps.app.goo.gl/UhjwtX45gyEqupqJ8",
+  filmPreview: "",
+  filmVideo: "",
   facebook: "",
   instagram: "",
   youtube: "",

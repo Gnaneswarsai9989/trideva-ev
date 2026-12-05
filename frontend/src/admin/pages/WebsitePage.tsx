@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Loader2 } from "lucide-react";
+import { Loader2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
-import { api } from "@/lib/api";
+import { api, assetUrl } from "@/lib/api";
 import type { SiteSettings } from "@/lib/site";
 import { PageHeader, Panel, Spinner } from "../components/ui";
 
@@ -18,6 +18,52 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
       <h2 className="mb-4 text-lg font-semibold">{title}</h2>
       <div className="space-y-4">{children}</div>
     </Panel>
+  );
+}
+
+const MAX_VIDEO_MB = 100;
+
+/** Upload a video (stored on Cloudinary when it's set up) or paste a link. */
+function VideoField({ id, label, hint, value, onChange }: { id: string; label: string; hint: string; value: string; onChange: (v: string) => void }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function upload(file?: File) {
+    if (!file) return;
+    if (file.size > MAX_VIDEO_MB * 1024 * 1024) return toast.error(`Videos must be under ${MAX_VIDEO_MB} MB`);
+    setBusy(true);
+    try {
+      const fd = new FormData();
+      fd.append("video", file);
+      const { url } = await api<{ url: string }>("/admin/uploads/video", { method: "POST", body: fd });
+      onChange(url);
+      toast.success("Video uploaded. Save changes to publish it.");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setBusy(false);
+      if (ref.current) ref.current.value = "";
+    }
+  }
+
+  return (
+    <div className="space-y-1.5">
+      <label htmlFor={id} className="text-[13px] font-medium text-foreground/80">{label}</label>
+      {value && <video src={assetUrl(value)} className="aspect-video w-full rounded-2xl bg-black" controls muted playsInline preload="metadata" />}
+      <div className="flex gap-2">
+        <input id={id} className="glass-input text-sm" placeholder="Empty uses the built-in video" value={value} onChange={(e) => onChange(e.target.value)} />
+        <button type="button" className="btn-pill shrink-0 bg-white px-4 text-sm ring-1 ring-black/10 hover:bg-white/80" disabled={busy} onClick={() => ref.current?.click()}>
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />} {busy ? "Uploading…" : "Upload"}
+        </button>
+        {value && (
+          <button type="button" aria-label={`Clear ${label.toLowerCase()}`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-black/5" onClick={() => onChange("")}>
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+      <p className="text-xs text-muted-foreground">{hint}</p>
+      <input ref={ref} type="file" hidden accept="video/mp4,video/webm,video/quicktime" onChange={(e) => upload(e.target.files?.[0])} />
+    </div>
   );
 }
 
@@ -110,6 +156,22 @@ export default function WebsitePage() {
             {field("lat", "Map latitude")}
             {field("lng", "Map longitude")}
           </div>
+        </Group>
+        <Group title="Brand film">
+          <VideoField
+            id="filmPreview"
+            label="Background loop"
+            hint={`Short, silent clip that plays behind "See Trideva in motion". MP4, WEBM or MOV · max ${MAX_VIDEO_MB} MB.`}
+            value={form.filmPreview}
+            onChange={(v) => setForm({ ...form, filmPreview: v })}
+          />
+          <VideoField
+            id="filmVideo"
+            label="Full film"
+            hint={`Opens when visitors press "Watch the film". MP4, WEBM or MOV · max ${MAX_VIDEO_MB} MB.`}
+            value={form.filmVideo}
+            onChange={(v) => setForm({ ...form, filmVideo: v })}
+          />
         </Group>
         <Group title="Social links">
           {field("facebook", "Facebook", { type: "url" })}

@@ -10,7 +10,9 @@ import { formatINR } from "@/lib/site";
 import { usePageTitle } from "@/hooks/use-site";
 import { SPEC_LABELS, type Product } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import fallbackImg from "@/assets/AI Bike.png";
+import { cdnImage } from "@/lib/api";
+
+const fallbackImg = cdnImage("site/ai-bike.png");
 
 function Model({ p }: { p: Product }) {
   const { t } = useI18n();
