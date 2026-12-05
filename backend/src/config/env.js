@@ -46,5 +46,6 @@ export const env = {
     name: process.env.ADMIN_NAME || "Administrator",
     email: process.env.ADMIN_EMAIL,
     password: process.env.ADMIN_PASSWORD,
+    resetPassword: process.env.ADMIN_RESET_PASSWORD === "true",
   },
 };

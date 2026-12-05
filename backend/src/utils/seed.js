@@ -4,8 +4,13 @@ import { connectDB, disconnectDB } from "../config/db.js";
 import { User } from "../models/User.js";
 import { Product } from "../models/Product.js";
 
-/** Creates the first admin from ADMIN_EMAIL / ADMIN_PASSWORD if no users exist yet. */
+/**
+ * Creates the first admin from ADMIN_EMAIL / ADMIN_PASSWORD if no users exist yet.
+ * With ADMIN_RESET_PASSWORD=true it instead sets that account's password to
+ * ADMIN_PASSWORD (creating it if missing). Remove the flag after signing in.
+ */
 export async function ensureAdmin() {
+  if (env.admin.resetPassword) return resetAdmin();
   if (await User.exists({})) return;
   const { name, email, password } = env.admin;
   if (!email || !password) {
@@ -14,6 +19,16 @@ export async function ensureAdmin() {
   }
   await User.create({ name, email, password, role: "admin" });
   console.log(`✔ Admin account created: ${email}`);
+}
+
+async function resetAdmin() {
+  const { name, email, password } = env.admin;
+  if (!email || !password) return console.warn("⚠ ADMIN_RESET_PASSWORD is set but ADMIN_EMAIL / ADMIN_PASSWORD are missing.");
+  const user = (await User.findOne({ email: email.toLowerCase() })) ?? new User({ name, email });
+  user.password = password;
+  user.role = "admin";
+  await user.save();
+  console.warn(`⚠ Admin password reset for ${email}. Remove ADMIN_RESET_PASSWORD now.`);
 }
 
 const sampleProducts = [
