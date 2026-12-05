@@ -131,6 +131,7 @@ export default function WebsitePage() {
       />
       <div className="grid gap-5 lg:grid-cols-2">
         <Group title="Home page">
+          {field("heroWord", "Big title behind the scooter", { placeholder: "Empty shows the model name (StormX, Gravix…)", hint: "Up to 20 letters. Leave empty to show each model's own name." })}
           {field("heroTitle", "Main headline", { hint: "The first word goes on its own line." })}
           {field("heroText", "Text under the headline", { rows: 3 })}
           {field("tagline", "Tagline (footer)")}

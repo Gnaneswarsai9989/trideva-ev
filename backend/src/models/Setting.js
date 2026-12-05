@@ -8,6 +8,7 @@ const settingSchema = new mongoose.Schema(
     key: { type: String, default: "site", unique: true },
     tagline: S("From Creation to Revolution"),
     heroTitle: S("Electric. Effortless."),
+    heroWord: S(), // giant word behind the scooter; empty shows the model name
     heroText: S("Electric scooters engineered for the way India moves: quiet, clean and ready for every street."),
     announcement: S(),
     announcementLink: S(),
@@ -50,6 +51,7 @@ export const settingsSchema = z
   .object({
     tagline: str(120),
     heroTitle: str(80),
+    heroWord: str(20),
     heroText: str(300),
     announcement: str(160),
     announcementLink: z.union([str(300).regex(/^(\/(?!\/)|https?:\/\/)\S*$/i, "Use a page like /models or a full https:// link"), z.literal("")]),

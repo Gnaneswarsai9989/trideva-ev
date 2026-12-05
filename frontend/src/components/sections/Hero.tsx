@@ -51,6 +51,7 @@ export default function Hero() {
   const [playing, setPlaying] = useState(() => !reduced());
 
   const model = models[mi % Math.max(1, models.length)];
+  const word = s.heroWord.trim() || model?.name || "";
   const count = model?.shots.length ?? 0;
   const index = count ? ci % count : 0;
   const color = model?.shots[index];
@@ -97,14 +98,14 @@ export default function Hero() {
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-20 h-[34%] bg-gradient-to-b from-white/0 via-white/60 to-white" />
 
       {/* Giant model name */}
-      {model && (
+      {model && word && (
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[6.5rem] -z-10 select-none text-center xl:top-[7rem]">
           <div className="parallax" style={{ ["--depth" as string]: "-14px" }}>
             <span
               key={model._id}
-              data-word={model.name}
+              data-word={word}
               className="hero-word inline-block before:content-[attr(data-word)] font-extrabold uppercase leading-[0.85] tracking-[-0.06em] text-white"
-              style={{ fontSize: `min(20rem, 32svh, ${Math.round(102 / Math.max(5, model.name.length))}vw)` }}
+              style={{ fontSize: `min(20rem, 32svh, ${Math.round(102 / Math.max(5, word.length))}vw)` }}
             />
           </div>
         </div>

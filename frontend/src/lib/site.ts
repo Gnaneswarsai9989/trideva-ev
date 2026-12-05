@@ -2,6 +2,8 @@ export type SiteSettings = {
   tagline: string;
   heroTitle: string;
   heroText: string;
+  /** Giant word behind the scooter on the home page. Empty shows the model name. */
+  heroWord: string;
   announcement: string;
   announcementLink: string;
   welcomePopup: boolean;
@@ -27,6 +29,7 @@ export const SITE_NAME = "Trideva EV Industries";
 export const defaultSettings: SiteSettings = {
   tagline: "From Creation to Revolution",
   heroTitle: "Electric. Effortless.",
+  heroWord: "",
   heroText: "Electric scooters engineered for the way India moves: quiet, clean and ready for every street.",
   announcement: "",
   announcementLink: "",
