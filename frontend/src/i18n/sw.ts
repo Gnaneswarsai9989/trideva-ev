@@ -391,4 +391,6 @@ export const sw: Record<string, string> = {
   "Switch to dark mode": "Badilisha kuwa hali ya giza",
   "Light mode": "Hali ya mwanga",
   "Dark mode": "Hali ya giza",
+  "Two models": "Modeli mbili",
+  "Studio and detail shots": "Picha za studio na za karibu",
 };

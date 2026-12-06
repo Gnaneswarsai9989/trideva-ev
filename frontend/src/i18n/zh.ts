@@ -383,4 +383,6 @@ export const zh: Record<string, string> = {
   "Switch to dark mode": "切换到深色模式",
   "Light mode": "浅色模式",
   "Dark mode": "深色模式",
+  "Two models": "两款车型",
+  "Studio and detail shots": "棚拍与细节图",
 };

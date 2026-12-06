@@ -23,13 +23,13 @@ export function SectionHeader({ id, title, lead, to, linkLabel }: { id?: string;
 type HeroProps = {
   title: ReactNode;
   lead: string;
-  /** split: text + product on a glass pedestal · card: glass text card over the image · center: centred over a colour mesh · mosaic: glass card over a photo strip */
-  variant?: "split" | "card" | "center" | "mosaic";
+  /** split: text + product on a glass pedestal · card: glass text card over the image · center: centred over a colour mesh · showroom: dark studio line-up of colours */
+  variant?: "split" | "card" | "center" | "showroom";
   eyebrow?: string;
   chips?: string[];
   image?: string;
   imageAlt?: string;
-  /** mosaic only: background photos */
+  /** showroom only: the line-up, centre one is the hero */
   images?: string[];
   tint?: string;
   tint2?: string;
@@ -73,17 +73,23 @@ export function PageHero({ title, lead, variant = "split", eyebrow, chips, image
     return (
       <section className={shell}>
         <Mesh tint={tint} tint2={tint2} />
-        <div className="container grid items-center pb-14 md:pb-20 lg:grid-cols-[1fr_1.15fr]">
-          <div className="glass-strong relative z-10 rounded-5xl p-8 animate-in fade-in slide-in-from-bottom-6 duration-700 md:p-12 lg:-mr-28">
+        <div className="container grid items-center gap-4 pb-12 md:pb-16 lg:grid-cols-[minmax(0,30rem)_1fr]">
+          <div className="glass-strong relative z-10 max-w-[30rem] rounded-4xl p-6 animate-in fade-in slide-in-from-bottom-6 duration-700 md:p-8 lg:-mr-10">
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            <h1 className={titleCls}>{title}</h1>
-            <p className={leadCls}>{lead}</p>
-            <Chips items={chips} />
+            <h1 className="text-[clamp(1.75rem,3vw,2.6rem)] font-bold leading-[1.08] tracking-[-0.035em]">{title}</h1>
+            <p className="mt-3 text-[15px] leading-relaxed text-foreground/70 md:text-base">{lead}</p>
+            {!!chips?.length && (
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {chips.map((c) => (
+                  <li key={c} className="rounded-full bg-line/[0.05] px-3 py-1.5 text-[13px] font-medium text-foreground/75 ring-1 ring-line/[0.06]">{c}</li>
+                ))}
+              </ul>
+            )}
           </div>
           {image && (
             <div className="relative -mt-6 lg:mt-0">
               <div aria-hidden className="absolute inset-[8%] rounded-[3rem] opacity-30 blur-2xl" style={{ backgroundColor: tint }} />
-              <img src={image} alt={imageAlt} className="relative mx-auto aspect-[4/3] w-full max-w-xl object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.25)] animate-in fade-in slide-in-from-right-8 duration-700" />
+              <img src={image} alt={imageAlt} className="relative mx-auto aspect-[4/3] w-full max-w-lg object-contain drop-shadow-[0_30px_30px_rgba(0,0,0,0.25)] animate-in fade-in slide-in-from-right-8 duration-700" />
             </div>
           )}
         </div>
@@ -112,24 +118,58 @@ export function PageHero({ title, lead, variant = "split", eyebrow, chips, image
     );
   }
 
-  if (variant === "mosaic") {
-    const pics = images ?? (image ? [image] : []);
+  if (variant === "showroom") {
+    const pics = (images ?? []).slice(0, 5);
+    const mid = Math.floor(pics.length / 2);
+    // Each step away from the centre gets smaller, dimmer and tucked behind its neighbour.
+    const look = (i: number) => {
+      const d = Math.abs(i - mid);
+      return {
+        cls: cn(d === 0 ? "w-[46%] md:w-[30%] z-30" : d === 1 ? "w-[34%] md:w-[22%] z-20 -mx-[5%] md:-mx-[3%]" : "hidden md:block w-[17%] z-10 -mx-[2%]"),
+        style: { opacity: d === 0 ? 1 : d === 1 ? 0.75 : 0.4, animationDelay: `${150 + d * 120}ms` },
+      };
+    };
+    const reflection = { WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,0.22), transparent 55%)", maskImage: "linear-gradient(to bottom, rgba(0,0,0,0.22), transparent 55%)" };
     return (
-      <section className={shell}>
-        <Mesh tint={tint} tint2={tint2} />
-        <div aria-hidden className="absolute inset-x-0 top-24 -z-10 flex justify-center gap-4 opacity-90 md:top-20">
-          {pics.slice(0, 3).map((src, i) => (
-            <img key={src} src={src} alt="" className={cn("w-[44%] max-w-md object-contain md:w-[32%]", i === 1 ? "translate-y-10" : "", i === 2 && "max-md:hidden")} />
-          ))}
+      <section className="relative isolate overflow-hidden bg-[#07090c] pt-28 text-white md:pt-32">
+        {/* Spotlight and paint glows */}
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <div className="absolute left-1/2 top-0 h-[70%] w-[70%] -translate-x-1/2 rounded-[50%] bg-white/[0.07] blur-[90px]" />
+          <div className="absolute bottom-[10%] left-[15%] h-[40%] w-[35%] rounded-full opacity-30 blur-[120px]" style={{ backgroundColor: tint }} />
+          <div className="absolute bottom-[10%] right-[15%] h-[40%] w-[35%] rounded-full opacity-25 blur-[120px]" style={{ backgroundColor: tint2 }} />
+          <div className="noise absolute inset-0" />
         </div>
-        <div className="container flex justify-center pb-16 pt-20 md:pb-24 md:pt-28">
-          <div className="glass-strong w-full max-w-2xl rounded-5xl px-8 py-10 text-center animate-in fade-in zoom-in-95 duration-700 md:px-14 md:py-14">
-            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            <h1 className={titleCls}>{title}</h1>
-            <p className={cn(leadCls, "mx-auto")}>{lead}</p>
-            <Chips items={chips} className="justify-center" />
+
+        <div className="container text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
+          {eyebrow && <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur-xl">{eyebrow}</span>}
+          <h1 className="bg-gradient-to-b from-white to-white/60 bg-clip-text text-[clamp(2.6rem,6vw,5rem)] font-bold leading-none tracking-[-0.045em] text-transparent">{title}</h1>
+          <p className="mx-auto mt-5 max-w-xl text-base text-white/60 md:text-lg">{lead}</p>
+        </div>
+
+        {/* Line-up on a glossy floor: every scooter's box shares one bottom edge, reflections hang below it */}
+        <div className="relative mt-8 md:mt-10">
+          <div className="relative flex items-end justify-center px-2">
+            {pics.map((src, i) => {
+              const { cls, style } = look(i);
+              return (
+                <div key={src} className={cn("relative shrink-0 animate-in fade-in slide-in-from-bottom-6 fill-mode-both duration-1000", cls)} style={style}>
+                  <img src={src} alt={i === mid ? imageAlt : ""} className="relative z-10 aspect-[4/3] w-full object-contain drop-shadow-[0_20px_18px_rgba(0,0,0,0.55)]" />
+                  <img src={src} alt="" aria-hidden className="pointer-events-none absolute left-0 top-[86%] aspect-[4/3] w-full -scale-y-100 object-contain" style={reflection} />
+                </div>
+              );
+            })}
+            {/* Horizon line where the wheels meet the floor */}
+            <div aria-hidden className="absolute inset-x-0 bottom-[1.8vw] h-px bg-gradient-to-r from-transparent via-white/25 to-transparent md:bottom-[1.1vw]" />
           </div>
+          <div aria-hidden className="h-[14vw] bg-gradient-to-b from-white/[0.025] to-transparent md:h-[9vw]" />
         </div>
+        {!!chips?.length && (
+          <ul className="relative -mt-[6vw] flex flex-wrap justify-center gap-2.5 px-4 pb-14 md:-mt-[4vw] md:pb-16">
+            {chips.map((c) => (
+              <li key={c} className="rounded-full border border-white/[0.12] bg-white/[0.06] px-4 py-2 text-sm font-medium text-white/80 backdrop-blur-xl">{c}</li>
+            ))}
+          </ul>
+        )}
       </section>
     );
   }

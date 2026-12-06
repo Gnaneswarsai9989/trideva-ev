@@ -62,7 +62,17 @@ export function GalleryPage() {
   usePageTitle("Gallery");
   return (
     <>
-      <PageHero variant="mosaic" title={t("Gallery")} lead={t("Every angle, every colour, every detail.")} images={[photo("haze-blue-2"), photo("fiery-burgundy-2"), photo("matte-blue-green-2")]} tint="#8a1f33" tint2="#4f7fb5" />
+      <PageHero
+        variant="showroom"
+        eyebrow={t("StormX and Gravix")}
+        title={t("Gallery")}
+        lead={t("Every angle, every colour, every detail.")}
+        chips={[t("Six colours each"), t("Two models"), t("Studio and detail shots")]}
+        images={[photo("coffee-brown-2"), photo("haze-blue-2"), photo("fiery-burgundy-2"), photo("matte-blue-green-2"), photo("frosted-royal-blue-2")]}
+        imageAlt={t("Trideva scooter in {color}", { color: t("Fiery Burgundy") })}
+        tint="#8a1f33"
+        tint2="#16338f"
+      />
       <Gallery />
     </>
   );
