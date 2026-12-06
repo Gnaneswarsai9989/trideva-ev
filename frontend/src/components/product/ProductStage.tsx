@@ -22,7 +22,7 @@ export function ProductStage({
 }) {
   const { t } = useI18n();
   return (
-    <div className={cn("relative overflow-hidden bg-gradient-to-b from-white to-slate-100", className)}>
+    <div className={cn("relative overflow-hidden bg-gradient-to-b from-surface to-muted", className)}>
       {color && (
         <div
           aria-hidden
@@ -83,7 +83,7 @@ export function ColorSwatches({
           title={t(c.name)}
           onClick={() => onChange(i)}
           className={cn(
-            "rounded-full border border-black/10 shadow-inner ring-offset-2 ring-offset-white transition-all hover:scale-110",
+            "rounded-full border border-line/10 shadow-inner ring-offset-2 ring-offset-background transition-all hover:scale-110",
             size === "lg" ? "h-10 w-10" : "h-7 w-7",
             i === value ? "ring-2 ring-foreground" : "ring-0"
           )}

@@ -38,7 +38,7 @@ export function ModelsPage() {
   usePageTitle("Models");
   return (
     <>
-      <PageHero title={t("Find your ride.")} lead={t("Two electric scooters, six colours each. Pick a colour, compare the details and book a test ride.")} image={photo("frosted-royal-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Frosted Royal Blue") })} tint="#16338f" />
+      <PageHero variant="split" eyebrow={t("StormX and Gravix")} chips={[t("Six colours each"), t("Top speed 25 km/h"), t("48 V to 72 V")]} title={t("Find your ride.")} lead={t("Two electric scooters, six colours each. Pick a colour, compare the details and book a test ride.")} image={photo("frosted-royal-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Frosted Royal Blue") })} tint="#16338f" />
       <Products />
       <Compare />
     </>
@@ -50,7 +50,7 @@ export function TechnologyPage() {
   usePageTitle("Technology");
   return (
     <>
-      <PageHero title={t("Smart where it counts.")} lead={t("The features that make every ride easier, safer and more comfortable.")} image={photo("matte-blue-green-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Matte Blue Green") })} tint="#0f6f69" />
+      <PageHero variant="split" title={t("Smart where it counts.")} lead={t("The features that make every ride easier, safer and more comfortable.")} image={photo("matte-blue-green-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Matte Blue Green") })} tint="#0f6f69" />
       <Technology />
       <Film />
     </>
@@ -62,7 +62,7 @@ export function GalleryPage() {
   usePageTitle("Gallery");
   return (
     <>
-      <PageHero title={t("Gallery")} lead={t("Every angle, every colour, every detail.")} image={photo("fiery-burgundy-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Fiery Burgundy") })} tint="#8a1f33" />
+      <PageHero variant="mosaic" title={t("Gallery")} lead={t("Every angle, every colour, every detail.")} images={[photo("haze-blue-2"), photo("fiery-burgundy-2"), photo("matte-blue-green-2")]} tint="#8a1f33" tint2="#4f7fb5" />
       <Gallery />
     </>
   );
@@ -73,7 +73,7 @@ export function AboutPage() {
   usePageTitle("About");
   return (
     <>
-      <PageHero title={t("About Trideva")} lead={t("An electric mobility company from Nellore, Andhra Pradesh, with a global outlook.")} image={photo("coffee-brown-1")} imageAlt={t("Trideva scooter in {color}", { color: t("Coffee Brown") })} tint="#8a5a33" />
+      <PageHero variant="card" eyebrow={t("Nellore, Andhra Pradesh")} title={t("About Trideva")} lead={t("An electric mobility company from Nellore, Andhra Pradesh, with a global outlook.")} image={photo("coffee-brown-1")} imageAlt={t("Trideva scooter in {color}", { color: t("Coffee Brown") })} tint="#8a5a33" tint2="#d08a3c" />
       <About />
       <Testimonials />
     </>
@@ -85,7 +85,7 @@ export function DealersPage() {
   usePageTitle("Dealers");
   return (
     <>
-      <PageHero title={t("Dealers")} lead={t("Find a Trideva dealer near you, or bring the brand to your own city.")} image={photo("haze-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Haze Blue") })} tint="#4f7fb5" />
+      <PageHero variant="center" eyebrow={t("Dealerships")} title={t("Dealers")} lead={t("Find a Trideva dealer near you, or bring the brand to your own city.")} image={photo("haze-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Haze Blue") })} tint="#4f7fb5" />
       <Dealers />
     </>
   );
@@ -96,7 +96,7 @@ export function B2BPage() {
   usePageTitle("B2B");
   return (
     <>
-      <PageHero title={t("Trideva for business.")} lead={t("Fleet orders, corporate mobility, distribution and battery supply, direct from the maker.")} image={photo("new-royal-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("New Royal Blue") })} tint="#16338f" />
+      <PageHero variant="card" eyebrow="B2B" chips={[t("Fleets"), t("Corporate"), t("Distribution"), t("Export"), t("Batteries")]} title={t("Trideva for business.")} lead={t("Fleet orders, corporate mobility, distribution and battery supply, direct from the maker.")} image={photo("new-royal-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("New Royal Blue") })} tint="#16338f" />
       <B2B />
     </>
   );
@@ -107,7 +107,7 @@ export function BatteriesPage() {
   usePageTitle("Batteries");
   return (
     <>
-      <PageHero title={t("Lithium-ion batteries.")} lead={t("We manufacture lithium-ion battery packs from 1.2 kWh to 6 kWh, for our scooters and for your business.")} tint="#0f6f69" />
+      <PageHero variant="center" eyebrow={t("Made by Trideva")} chips={["1.2 – 6 kWh", t("Lithium-ion"), t("Bulk orders")]} title={t("Lithium-ion batteries.")} lead={t("We manufacture lithium-ion battery packs from 1.2 kWh to 6 kWh, for our scooters and for your business.")} tint="#0f9f6e" tint2="#19a7c4" />
       <Batteries />
     </>
   );
@@ -118,7 +118,7 @@ export function ContactPage() {
   usePageTitle("Contact");
   return (
     <>
-      <PageHero title={t("Let's talk.")} lead={t("Questions about a model, a dealership or service? Send us a message or call.")} />
+      <PageHero variant="center" eyebrow={t("We reply within one business day")} title={t("Let's talk.")} lead={t("Questions about a model, a dealership or service? Send us a message or call.")} />
       <Contact />
       <FaqList />
     </>

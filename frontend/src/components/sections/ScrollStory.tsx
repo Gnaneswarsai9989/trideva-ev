@@ -75,7 +75,7 @@ export default function ScrollStory() {
                 </div>
               ))}
             </div>
-            <Link to={`/models/${model.slug}`} className="btn-pill group mt-6 bg-white text-foreground hover:bg-white/90 lg:mt-10">
+            <Link to={`/models/${model.slug}`} className="btn-pill group mt-6 bg-white text-neutral-900 hover:bg-white/90 lg:mt-10">
               {t("See the {name}", { name: model.name })} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -112,7 +112,7 @@ export function FeatureMarquee() {
   if (items.length < 3) return null;
   const row = [...items, ...items];
   return (
-    <div className="overflow-hidden border-y border-black/5 bg-white py-5">
+    <div className="overflow-hidden border-y border-line/5 bg-surface py-5">
       <p className="sr-only">{t("Features:")} {items.map((i) => t(i)).join(", ")}</p>
       <div aria-hidden className="marquee flex w-max">
         {[0, 1].map((k) => (

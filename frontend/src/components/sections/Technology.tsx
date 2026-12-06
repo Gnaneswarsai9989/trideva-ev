@@ -53,7 +53,7 @@ function List({ items }: { items: typeof ride }) {
   return (
     <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(({ icon: Icon, title, text }) => (
-        <li key={title} className="reveal flex gap-4 border-t border-black/10 py-6">
+        <li key={title} className="reveal flex gap-4 border-t border-line/10 py-6">
           <Icon className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
           <div>
             <h3 className="text-lg font-semibold">{t(title)}</h3>

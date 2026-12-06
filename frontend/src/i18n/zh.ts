@@ -367,4 +367,20 @@ export const zh: Record<string, string> = {
   Company: "公司",
   "Model, quantity and where you need them": "车型、数量和交付地点",
   "Capacity, voltage, quantity and what it's for": "容量、电压、数量和用途",
+
+  // ── Page banners & theme
+  "StormX and Gravix": "StormX 与 Gravix",
+  "Top speed 25 km/h": "最高时速 25 km/h",
+  "48 V to 72 V": "48 V 至 72 V",
+  "Nellore, Andhra Pradesh": "安得拉邦内洛尔",
+  "Fleets": "车队",
+  "Corporate": "企业",
+  "Distribution": "分销",
+  "Lithium-ion": "锂离子",
+  "Bulk orders": "批量订单",
+  "We reply within one business day": "一个工作日内回复",
+  "Switch to light mode": "切换到浅色模式",
+  "Switch to dark mode": "切换到深色模式",
+  "Light mode": "浅色模式",
+  "Dark mode": "深色模式",
 };

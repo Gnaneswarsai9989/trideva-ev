@@ -59,7 +59,7 @@ function ProductCard({ p }: { p: Product }) {
         {specs.length > 0 && (
           <dl className="mt-5 grid grid-cols-3 gap-2">
             {specs.map(({ label, value }) => (
-              <div key={label} className="rounded-2xl bg-white/60 px-2 py-3 text-center ring-1 ring-black/[0.04]">
+              <div key={label} className="rounded-2xl bg-surface/60 px-2 py-3 text-center ring-1 ring-line/[0.04]">
                 <dd className="text-sm font-semibold">{value}</dd>
                 <dt className="mt-0.5 text-xs text-muted-foreground">{t(label)}</dt>
               </div>
@@ -83,13 +83,13 @@ function ProductCard({ p }: { p: Product }) {
 function SkeletonCard() {
   return (
     <div className="glass rounded-4xl p-2.5">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] bg-black/[0.04]">
-        <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] bg-line/[0.04]">
+        <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-surface/60 to-transparent" />
       </div>
       <div className="space-y-3 px-3.5 py-5">
-        <div className="h-5 w-2/3 rounded-full bg-black/[0.06]" />
-        <div className="h-4 w-full rounded-full bg-black/[0.04]" />
-        <div className="h-4 w-4/5 rounded-full bg-black/[0.04]" />
+        <div className="h-5 w-2/3 rounded-full bg-line/[0.06]" />
+        <div className="h-4 w-full rounded-full bg-line/[0.04]" />
+        <div className="h-4 w-4/5 rounded-full bg-line/[0.04]" />
       </div>
     </div>
   );

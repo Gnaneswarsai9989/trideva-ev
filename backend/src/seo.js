@@ -61,7 +61,6 @@ const specList = (p) => SPEC_LABELS.filter(([k]) => p.specs?.[k]).map(([k, l]) =
 const NAV = [
   ["/", "Home"],
   ["/models", "Models"],
-  ["/technology", "Technology"],
   ["/gallery", "Gallery"],
   ["/about", "About"],
   ["/b2b", "B2B"],

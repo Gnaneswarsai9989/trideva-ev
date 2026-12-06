@@ -85,7 +85,7 @@ export default function Hero() {
       id="home"
       ref={stage}
       aria-label={t("Introduction")}
-      className="relative isolate flex min-h-[calc(100svh-var(--announcement,0px))] flex-col overflow-hidden bg-[#f4f6f8] pb-6 pt-24 xl:pb-8"
+      className="relative isolate flex min-h-[calc(100svh-var(--announcement,0px))] flex-col overflow-hidden bg-[hsl(var(--stage))] pb-6 pt-24 xl:pb-8"
     >
       {/* Paint-coloured studio light */}
       <div aria-hidden className="absolute inset-0 -z-30 transition-[background-color] duration-1000" style={{ backgroundColor: hex, opacity: 0.12 }} />
@@ -95,7 +95,7 @@ export default function Hero() {
         style={{ backgroundColor: hex }}
       />
       {/* Glossy floor */}
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-20 h-[34%] bg-gradient-to-b from-white/0 via-white/60 to-white" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-20 h-[34%] bg-gradient-to-b from-background/0 via-background/60 to-background" />
 
       {/* Giant model name */}
       {model && word && (
@@ -104,7 +104,7 @@ export default function Hero() {
             <span
               key={model._id}
               data-word={word}
-              className="hero-word inline-block before:content-[attr(data-word)] font-extrabold uppercase leading-[0.85] tracking-[-0.06em] text-white"
+              className="hero-word inline-block before:content-[attr(data-word)] font-extrabold uppercase leading-[0.85] tracking-[-0.06em] text-white dark:text-white/[0.07]"
               style={{ fontSize: `min(20rem, 32svh, ${Math.round(102 / Math.max(5, word.length))}vw)` }}
             />
           </div>
@@ -127,7 +127,7 @@ export default function Hero() {
                 className="ride-in relative h-full w-full object-contain"
               />
             )}
-            {isPending && <div className="absolute inset-[20%] animate-pulse rounded-5xl bg-white/40" />}
+            {isPending && <div className="absolute inset-[20%] animate-pulse rounded-5xl bg-surface/40" />}
           </div>
         </div>
       </div>
@@ -163,7 +163,7 @@ export default function Hero() {
         <div className="container relative z-10 mt-7 max-xl:order-1 max-xl:mt-3">
           <div className="glass-strong hero-rise mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-4xl px-5 py-3 [animation-delay:400ms]">
             {models.length > 1 && (
-              <div className="inline-flex rounded-full bg-black/[0.06] p-1" role="group" aria-label={t("Model")}>
+              <div className="inline-flex rounded-full bg-line/[0.06] p-1" role="group" aria-label={t("Model")}>
                 {models.map((m, i) => (
                   <button
                     key={m._id}
@@ -172,7 +172,7 @@ export default function Hero() {
                       setMi(i);
                       setCi(0);
                     }}
-                    className={cn("rounded-full px-5 py-2 text-sm font-semibold transition", m._id === model._id ? "bg-white shadow-sm" : "text-foreground/80 hover:text-foreground")}
+                    className={cn("rounded-full px-5 py-2 text-sm font-semibold transition", m._id === model._id ? "bg-surface shadow-sm" : "text-foreground/80 hover:text-foreground")}
                   >
                     {m.name}
                   </button>
@@ -191,7 +191,7 @@ export default function Hero() {
             <div className="flex items-center gap-3">
               <span className="min-w-[9.5rem] text-center text-sm font-semibold">{t(color?.name)}</span>
               <button
-                className="grid h-10 w-10 place-items-center rounded-full bg-black/[0.06] hover:bg-black/10"
+                className="grid h-10 w-10 place-items-center rounded-full bg-line/[0.06] hover:bg-line/10"
                 aria-label={playing ? t("Pause colour slideshow") : t("Play colour slideshow")}
                 onClick={() => setPlaying((p) => !p)}
               >

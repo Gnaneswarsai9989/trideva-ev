@@ -52,7 +52,7 @@ export function Film() {
         <LazyVideo src={preview} />
         <div className="p-8">
           <h2 className="text-2xl font-semibold tracking-tight md:text-4xl">{t("See Trideva in motion.")}</h2>
-          <button className="btn-pill mt-8 bg-white px-7 text-foreground hover:bg-white/90" onClick={() => setOpen(true)}>
+          <button className="btn-pill mt-8 bg-white px-7 text-neutral-900 hover:bg-white/90" onClick={() => setOpen(true)}>
             <Play className="h-4 w-4 fill-current" /> {t("Watch the film")}
           </button>
         </div>
@@ -99,13 +99,13 @@ export function Compare() {
             </thead>
             <tbody>
               {specs.map(([k, label]) => (
-                <tr key={k} className="border-t border-black/10">
+                <tr key={k} className="border-t border-line/10">
                   <th scope="row" className={th}>{t(label)}</th>
                   {models.map((m) => <td key={m._id} className="py-5 pr-6 align-top font-semibold">{m.specs?.[k] || t("Not listed")}</td>)}
                 </tr>
               ))}
               {groups.map((title) => (
-                <tr key={title} className="border-t border-black/10">
+                <tr key={title} className="border-t border-line/10">
                   <th scope="row" className={th}>{t(title)}</th>
                   {models.map((m) => (
                     <td key={m._id} className="py-5 pr-6 align-top">
@@ -114,14 +114,14 @@ export function Compare() {
                   ))}
                 </tr>
               ))}
-              <tr className="border-t border-black/10">
+              <tr className="border-t border-line/10">
                 <th scope="row" className={th}>{t("Colours")}</th>
                 {models.map((m) => (
                   <td key={m._id} className="py-5 pr-6 align-top">
                     <ul className="space-y-2">
                       {m.colors.map((c) => (
                         <li key={c.name} className="flex items-center gap-2.5">
-                          <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: c.hex }} /> {t(c.name)}
+                          <span className="h-4 w-4 rounded-full border border-line/10" style={{ backgroundColor: c.hex }} /> {t(c.name)}
                         </li>
                       ))}
                     </ul>
@@ -166,7 +166,7 @@ export function Gallery({ home }: { home?: boolean }) {
               aria-label={t("Open {title}", { title: t(g.title) || t("Photo") })}
               className={cn(
                 "reveal group relative overflow-hidden rounded-3xl md:rounded-4xl",
-                g.fit === "contain" ? "bg-gradient-to-b from-white to-slate-200/70" : "bg-foreground",
+                g.fit === "contain" ? "bg-gradient-to-b from-surface to-muted" : "bg-foreground",
                 tileSpan(i, items.length)
               )}
             >
@@ -205,7 +205,7 @@ export function Dealers({ home }: { home?: boolean }) {
       <div className="max-w-xl">
         <h2 className="text-2xl font-semibold tracking-tight md:text-4xl">{t("Bring Trideva to your city.")}</h2>
         <p className="mt-5 text-lg text-white/75">{t("Tell us about your business and location. Our team will get in touch to discuss a dealership.")}</p>
-        <button className="btn-pill mt-8 bg-white px-7 text-foreground hover:bg-white/90" onClick={become}>
+        <button className="btn-pill mt-8 bg-white px-7 text-neutral-900 hover:bg-white/90" onClick={become}>
           {t("Become a dealer")} <ArrowRight className="h-4 w-4" />
         </button>
       </div>
@@ -221,7 +221,7 @@ export function Dealers({ home }: { home?: boolean }) {
             <label className="relative mb-8 block max-w-md">
               <span className="sr-only">{t("Search dealers")}</span>
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <input className="glass-input h-12 bg-white pl-11" placeholder={t("Search by city or name")} value={q} onChange={(e) => setQ(e.target.value)} />
+              <input className="glass-input h-12 bg-surface pl-11" placeholder={t("Search by city or name")} value={q} onChange={(e) => setQ(e.target.value)} />
             </label>
             <div className="mb-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {list.map((d) => (
@@ -259,7 +259,7 @@ export function Testimonials() {
           {data.map((tm) => (
             <figure key={tm._id} className="glass flex w-[85vw] max-w-md shrink-0 snap-start flex-col rounded-4xl p-8">
               <div className="flex gap-0.5" role="img" aria-label={t("{n} out of 5 stars", { n: tm.rating })}>
-                {Array.from({ length: 5 }).map((_, i) => <Star key={i} className={cn("h-4 w-4", i < tm.rating ? "fill-amber-400 text-amber-400" : "text-black/15")} />)}
+                {Array.from({ length: 5 }).map((_, i) => <Star key={i} className={cn("h-4 w-4", i < tm.rating ? "fill-amber-400 text-amber-400" : "text-line/15")} />)}
               </div>
               <blockquote className="mt-4 flex-1 text-lg leading-relaxed">{tm.text}</blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
@@ -288,7 +288,7 @@ export function FaqList() {
         <h2 id="faq-title" className="section-title reveal">{t("Questions, answered.")}</h2>
         <div className="reveal">
           {data.map((f) => (
-            <details key={f._id} className="group border-t border-black/10 last:border-b">
+            <details key={f._id} className="group border-t border-line/10 last:border-b">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {t(f.question)}
                 <Plus className="h-5 w-5 shrink-0 text-primary transition-transform duration-300 group-open:rotate-45" />

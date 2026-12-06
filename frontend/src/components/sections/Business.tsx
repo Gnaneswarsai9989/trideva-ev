@@ -11,7 +11,7 @@ function IconList({ items }: { items: Item[] }) {
   return (
     <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(({ icon: Icon, title, text }) => (
-        <li key={title} className="reveal flex gap-4 border-t border-black/10 py-6">
+        <li key={title} className="reveal flex gap-4 border-t border-line/10 py-6">
           <Icon className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
           <div>
             <h3 className="text-lg font-semibold">{t(title)}</h3>
@@ -46,7 +46,7 @@ function Cta({ title, text, button, onClick, image }: { title: string; text: str
       <div className="max-w-xl">
         <h2 className="text-2xl font-semibold tracking-tight md:text-4xl">{title}</h2>
         <p className="mt-5 text-lg text-white/75">{text}</p>
-        <button className="btn-pill mt-8 bg-white px-7 text-foreground hover:bg-white/90" onClick={onClick}>
+        <button className="btn-pill mt-8 bg-white px-7 text-neutral-900 hover:bg-white/90" onClick={onClick}>
           {button} <ArrowRight className="h-4 w-4" />
         </button>
       </div>

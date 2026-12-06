@@ -26,6 +26,8 @@ export default {
           2: "hsl(var(--brand-2))",
           3: "hsl(var(--brand-3))",
         },
+        surface: "hsl(var(--surface) / <alpha-value>)",
+        line: "hsl(var(--line) / <alpha-value>)",
         success: "hsl(var(--success))",
         warning: "hsl(var(--warning))",
         primary: { DEFAULT: "hsl(var(--primary))", foreground: "hsl(var(--primary-foreground))" },

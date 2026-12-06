@@ -120,9 +120,9 @@ export default function EnquiryDialog({ open, onOpenChange, intent }: Props) {
           </div>
         ) : (
           <>
-            <DialogHeader className="block border-b border-black/5 px-6 pb-5 pt-6 text-left sm:text-left">
+            <DialogHeader className="block border-b border-line/5 px-6 pb-5 pt-6 text-left sm:text-left">
               <div className="flex items-center gap-3.5">
-                <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+                <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-line/5">
                   {intent.product?.image ? (
                     <img src={assetUrl(intent.product.image)} alt="" className="h-full w-full object-contain" />
                   ) : (
@@ -140,7 +140,7 @@ export default function EnquiryDialog({ open, onOpenChange, intent }: Props) {
               </div>
 
               <div className="pt-5">
-              <div className="inline-flex w-full rounded-full bg-black/[0.05] p-1" role="radiogroup" aria-label={t("Enquiry type")}>
+              <div className="inline-flex w-full rounded-full bg-line/[0.05] p-1" role="radiogroup" aria-label={t("Enquiry type")}>
                 {TYPES.filter((ty) => !CONTEXTUAL.includes(ty.value) || ty.value === intent.type || (ty.value === "product" && intent.product)).map((ty) => (
                   <button
                     key={ty.value}
@@ -150,7 +150,7 @@ export default function EnquiryDialog({ open, onOpenChange, intent }: Props) {
                     onClick={() => setType(ty.value)}
                     className={cn(
                       "flex-1 rounded-full px-3 py-1.5 text-[13px] font-medium transition-all",
-                      type === ty.value ? "bg-white text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                      type === ty.value ? "bg-surface text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                     )}
                   >
                     {t(ty.label)}

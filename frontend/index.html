@@ -8,6 +8,11 @@
     <meta name="theme-color" content="#f3f6f8" />
     <!-- In production the server replaces this marker with page-specific title, description and structured data. -->
     <!--seo-->
+    <script>
+      try {
+        if (localStorage.getItem("trideva:theme") === "dark" && !location.pathname.startsWith("/admin")) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
   </head>
 
   <body>

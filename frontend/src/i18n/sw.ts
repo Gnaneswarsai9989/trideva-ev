@@ -375,4 +375,20 @@ export const sw: Record<string, string> = {
   Company: "Kampuni",
   "Model, quantity and where you need them": "Modeli, idadi na mahali unapozihitaji",
   "Capacity, voltage, quantity and what it's for": "Uwezo, voltage, idadi na matumizi",
+
+  // ── Page banners & theme
+  "StormX and Gravix": "StormX na Gravix",
+  "Top speed 25 km/h": "Kasi ya juu 25 km/h",
+  "48 V to 72 V": "48 V hadi 72 V",
+  "Nellore, Andhra Pradesh": "Nellore, Andhra Pradesh",
+  "Fleets": "Magari mengi",
+  "Corporate": "Makampuni",
+  "Distribution": "Usambazaji",
+  "Lithium-ion": "Lithiamu-ioni",
+  "Bulk orders": "Oda kubwa",
+  "We reply within one business day": "Tunajibu ndani ya siku moja ya kazi",
+  "Switch to light mode": "Badilisha kuwa hali ya mwanga",
+  "Switch to dark mode": "Badilisha kuwa hali ya giza",
+  "Light mode": "Hali ya mwanga",
+  "Dark mode": "Hali ya giza",
 };
