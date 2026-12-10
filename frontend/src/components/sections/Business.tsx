@@ -1,5 +1,5 @@
 import { useI18n } from "@/i18n";
-import { ArrowRight, BatteryCharging, Building2, Car, ClipboardList, Factory, Globe, Handshake, Layers, Package, Truck, Wrench, Zap } from "lucide-react";
+import { ArrowRight, BadgeCheck, BatteryCharging, Brush, Building2, Car, Factory, Globe, Handshake, Layers, Package, Palette, Settings2, Stamp, Truck, Wrench, Zap } from "lucide-react";
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import { assetUrl, cdnImage } from "@/lib/api";
 import { SectionHeader } from "./shared";
@@ -55,11 +55,80 @@ function Cta({ title, text, button, onClick, image }: { title: string; text: str
 }
 
 // ── B2B ─────────────────────────────────────────────────
+const brandOptions: Item[] = [
+  { icon: Stamp, title: "Your logo", text: "Your company logo on selected models." },
+  { icon: Palette, title: "Brand colours", text: "Paint the vehicles in your brand colours." },
+  { icon: Brush, title: "Graphics", text: "Your own decals and graphics." },
+  { icon: Settings2, title: "Features and configurations", text: "Tell us what you need and we'll confirm what's possible for your chosen model." },
+];
+
+const facts = [
+  { value: "10+", label: "Years in the EV industry" },
+  { value: "India", label: "Supplying businesses nationwide" },
+  { value: "Africa+", label: "Exporting to African and international markets" },
+];
+
+/** Who Trideva is for business buyers, and the private-label offer. */
+function PrivateLabel() {
+  const { t } = useI18n();
+  return (
+    <section aria-labelledby="b2b-label" className="relative py-16 md:py-24">
+      <div className="container grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="reveal">
+          <span className="eyebrow mb-5">{t("Private-label manufacturing")}</span>
+          <h2 id="b2b-label" className="section-title">
+            {t("Your brand.")} <span className="text-gradient">{t("Our build.")}</span>
+          </h2>
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p>{t("Trideva EV Industries is an Indian electric vehicle manufacturer with over 10 years of experience in the EV industry. We supply electric vehicles to businesses across India and export to African countries and other international markets.")}</p>
+            <p>{t("Choose from the electric vehicle models in our catalogue and bring them to market under your own brand. Our private-label manufacturing options allow you to customise selected models with your company logo, brand colours and graphics. If your business requires specific features or vehicle configurations, we can review your requirements and confirm what's possible for your chosen model.")}</p>
+          </div>
+          <dl className="mt-10 grid grid-cols-3 gap-3">
+            {facts.map((f) => (
+              <div key={f.label} className="glass rounded-3xl p-4 md:p-5">
+                <dt className="sr-only">{t(f.label)}</dt>
+                <dd className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">{t(f.value)}</dd>
+                <dd className="mt-1 text-xs leading-snug text-muted-foreground md:text-sm">{t(f.label)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="reveal relative">
+          <div aria-hidden className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-emerald-400/25 via-cyan-400/15 to-indigo-500/20 blur-3xl" />
+          <div className="glass-strong rounded-5xl p-6 md:p-8">
+            <div className="flex items-center gap-3">
+              <BadgeCheck className="h-6 w-6 text-primary" />
+              <h3 className="text-lg font-semibold">{t("What you can customise")}</h3>
+            </div>
+            <ul className="mt-6 space-y-3">
+              {brandOptions.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex gap-4 rounded-3xl bg-surface/60 p-4 ring-1 ring-line/[0.06]">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <div className="font-semibold">{t(title)}</div>
+                    <p className="mt-0.5 text-sm text-muted-foreground">{t(text)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 border-t border-line/10 pt-5 text-sm text-muted-foreground">
+              {t("We welcome enquiries from companies, dealers, distributors and importers looking to launch or expand their own electric vehicle product line.")}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const b2bWho: Item[] = [
   { icon: Truck, title: "Delivery and fleets", text: "Electric scooters for delivery, last-mile and field teams." },
   { icon: Building2, title: "Companies and institutions", text: "Scooters for staff, campuses and corporate mobility programmes." },
   { icon: Handshake, title: "Distributors", text: "Partner with us to bring Trideva to a new region." },
-  { icon: Globe, title: "Export", text: "Orders for customers and partners outside India." },
+  { icon: Globe, title: "Importers and export", text: "We export to African countries and other international markets." },
   { icon: Factory, title: "Vehicle makers", text: "Lithium-ion battery packs for your own electric vehicles." },
   { icon: Wrench, title: "After-sales support", text: "Spares and service support for business customers." },
 ];
@@ -77,6 +146,7 @@ export function B2B() {
   const enquire = () => openEnquiry({ type: "b2b", title: t("Business enquiry") });
   return (
     <>
+      <PrivateLabel />
       <section aria-labelledby="b2b-who" className="py-16 md:py-20">
         <div className="container">
           <SectionHeader id="b2b-who" title={t("Built for business.")} lead={t("From a few scooters for your team to large fleet orders, we work directly with businesses.")} />
@@ -91,8 +161,8 @@ export function B2B() {
       </section>
       <section aria-label={t("Business enquiry")} className="container py-16 md:py-20">
         <Cta
-          title={t("Let's work together.")}
-          text={t("Tell us about your business and what you need. Our team will get back to you with a quote.")}
+          title={t("Launch your own EV line.")}
+          text={t("We welcome enquiries from companies, dealers, distributors and importers looking to launch or expand their own electric vehicle product line.")}
           button={t("Send a business enquiry")}
           onClick={enquire}
           image={assetUrl(cdnImage("catalog/new-royal-blue-1.webp"))}

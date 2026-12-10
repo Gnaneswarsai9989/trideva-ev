@@ -7,6 +7,7 @@ import Contact from "@/components/sections/Contact";
 import { Compare, Dealers, FaqList, Film, Gallery, Testimonials } from "@/components/sections/More";
 import ScrollStory, { FeatureMarquee } from "@/components/sections/ScrollStory";
 import { PageHero } from "@/components/sections/shared";
+import ShowroomHero from "@/components/sections/Showroom";
 import { B2B, Batteries } from "@/components/sections/Business";
 import { usePageTitle } from "@/hooks/use-site";
 import { assetUrl, cdnImage } from "@/lib/api";
@@ -62,16 +63,18 @@ export function GalleryPage() {
   usePageTitle("Gallery");
   return (
     <>
-      <PageHero
-        variant="showroom"
+      <ShowroomHero
         eyebrow={t("StormX and Gravix")}
         title={t("Gallery")}
         lead={t("Every angle, every colour, every detail.")}
-        chips={[t("Six colours each"), t("Two models"), t("Studio and detail shots")]}
-        images={[photo("coffee-brown-2"), photo("haze-blue-2"), photo("fiery-burgundy-2"), photo("matte-blue-green-2"), photo("frosted-royal-blue-2")]}
-        imageAlt={t("Trideva scooter in {color}", { color: t("Fiery Burgundy") })}
-        tint="#8a1f33"
-        tint2="#16338f"
+        items={[
+          { src: photo("coffee-brown-2"), name: "Coffee Brown", hex: "#5b3a22" },
+          { src: photo("haze-blue-2"), name: "Haze Blue", hex: "#6f93bd" },
+          { src: photo("fiery-burgundy-2"), name: "Fiery Burgundy", hex: "#5c1420" },
+          { src: photo("matte-blue-green-2"), name: "Matte Blue Green", hex: "#0f4f4b" },
+          { src: photo("frosted-royal-blue-2"), name: "Frosted Royal Blue", hex: "#16338f" },
+          { src: photo("new-royal-blue-2"), name: "New Royal Blue", hex: "#1436c4" },
+        ]}
       />
       <Gallery />
     </>
@@ -106,7 +109,7 @@ export function B2BPage() {
   usePageTitle("B2B");
   return (
     <>
-      <PageHero variant="card" eyebrow="B2B" chips={[t("Fleets"), t("Corporate"), t("Distribution"), t("Export"), t("Batteries")]} title={t("Trideva for business.")} lead={t("Fleet orders, corporate mobility, distribution and battery supply, direct from the maker.")} image={photo("new-royal-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("New Royal Blue") })} tint="#16338f" />
+      <PageHero variant="card" eyebrow="B2B" chips={[t("10+ years"), t("Private label"), t("Fleets"), t("Export")]} title={t("Trideva for business.")} lead={t("Private-label electric vehicles, fleet orders, export and battery supply, from an Indian EV maker with over 10 years of experience.")} image={photo("new-royal-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("New Royal Blue") })} tint="#16338f" />
       <B2B />
     </>
   );
