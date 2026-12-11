@@ -50,9 +50,11 @@ export default function Hero() {
   const [mi, setMi] = useState(0);
   const [ci, setCi] = useState(1);
   const [playing, setPlaying] = useState(() => !reduced());
+  // The admin word shows on arrival; once a visitor picks a model, the title follows that model.
+  const [picked, setPicked] = useState(false);
 
   const model = models[mi % Math.max(1, models.length)];
-  const word = s.heroWord.trim() || model?.name || "";
+  const word = (!picked && s.heroWord.trim()) || model?.name || "";
   const count = model?.shots.length ?? 0;
   const index = count ? ci % count : 0;
   const color = model?.shots[index];
@@ -172,6 +174,7 @@ export default function Hero() {
                     onClick={() => {
                       setMi(i);
                       setCi(0);
+                      setPicked(true);
                     }}
                     className={cn("rounded-full px-5 py-2 text-sm font-semibold transition", m._id === model._id ? "bg-surface shadow-sm" : "text-foreground/80 hover:text-foreground")}
                   >
