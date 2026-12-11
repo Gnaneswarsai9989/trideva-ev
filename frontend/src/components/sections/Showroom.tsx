@@ -7,16 +7,26 @@ export type ShowroomItem = { src: string; name: string; hex: string };
 
 type Props = { eyebrow?: string; title: string; lead: string; items: ShowroomItem[] };
 
-// Slot by distance from the centre. ±3 is the off-stage slot an item waits in.
-const SLOTS: Record<number, { x: number; scale: number; opacity: number; bright: number; z: number }> = {
-  0: { x: 0, scale: 1, opacity: 1, bright: 1, z: 30 },
-  1: { x: 70, scale: 0.72, opacity: 0.85, bright: 0.75, z: 20 },
-  2: { x: 122, scale: 0.5, opacity: 0.45, bright: 0.55, z: 10 },
-  3: { x: 160, scale: 0.38, opacity: 0, bright: 0.5, z: 0 },
+// Look by distance from the centre; values in between are interpolated so the motion is continuous.
+// At ±3 a scooter is invisible, which is where it wraps from one side to the other.
+const CURVE = [
+  { x: 0, scale: 1, opacity: 1, bright: 1 },
+  { x: 70, scale: 0.72, opacity: 0.85, bright: 0.75 },
+  { x: 122, scale: 0.5, opacity: 0.45, bright: 0.55 },
+  { x: 160, scale: 0.38, opacity: 0, bright: 0.5 },
+];
+const SLOT_MS = 3200; // time for one scooter to glide one place
+const HOVER_SPEED = 0.3; // slows (never stops) while the pointer is on it
+const JUMP_MS = 900;
+
+const lookAt = (d: number) => {
+  const a = Math.min(Math.abs(d), CURVE.length - 1);
+  const k = Math.min(Math.floor(a), CURVE.length - 2);
+  const f = a - k;
+  const lerp = (p: "x" | "scale" | "opacity" | "bright") => CURVE[k][p] + (CURVE[k + 1][p] - CURVE[k][p]) * f;
+  return { x: Math.sign(d) * lerp("x"), scale: lerp("scale"), opacity: lerp("opacity"), bright: lerp("bright"), z: Math.round(40 - a * 10) };
 };
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-const DURATION = 1000;
-const INTERVAL = 3400;
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 const reflection: CSSProperties = {
   WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,0.22), transparent 55%)",
@@ -24,50 +34,80 @@ const reflection: CSSProperties = {
 };
 
 /**
- * Gallery banner: a dark studio where the colours rotate through the spotlight.
- * Auto-plays, pauses on hover/focus or when the tab is hidden, and stays still for reduced-motion users.
+ * Gallery banner: a dark studio where the colours glide continuously through the spotlight.
+ * Slows on hover, sleeps when off-screen or in a background tab, and stays still for reduced-motion users.
  */
 export default function ShowroomHero({ eyebrow, title, lead, items }: Props) {
   const { t } = useI18n();
   const n = items.length;
-  const [active, setActive] = useState(Math.floor(n / 2));
-  const [dir, setDir] = useState<1 | -1>(1);
-  const [paused, setPaused] = useState(false);
-  const prevOffsets = useRef<number[]>([]);
+  const start = Math.floor(n / 2);
+  const [active, setActive] = useState(start);
+  const stage = useRef<HTMLElement>(null);
+  const els = useRef<(HTMLButtonElement | null)[]>([]);
+  const pos = useRef(start); // continuous position; the integer part is the centre scooter
+  const speed = useRef(1);
+  const hover = useRef(false);
+  const jump = useRef<{ from: number; to: number; t0: number } | null>(null);
+  const activeRef = useRef(start);
 
-  const go = useCallback((step: 1 | -1) => {
-    setDir(step);
-    setActive((a) => (a + step + n) % n);
+  const paint = useCallback(() => {
+    els.current.forEach((el, i) => {
+      if (!el) return;
+      let d = (((i - pos.current) % n) + n) % n;
+      if (d >= n / 2) d -= n;
+      const l = lookAt(d);
+      el.style.transform = `translateX(${l.x}%) scale(${l.scale})`;
+      el.style.opacity = String(l.opacity);
+      el.style.filter = `brightness(${l.bright})`;
+      el.style.zIndex = String(l.z);
+      const hidden = Math.abs(d) > 2.5;
+      el.style.pointerEvents = hidden ? "none" : "";
+      el.tabIndex = hidden ? -1 : 0;
+    });
+    const nearest = ((Math.round(pos.current) % n) + n) % n;
+    if (nearest !== activeRef.current) {
+      activeRef.current = nearest;
+      setActive(nearest);
+    }
   }, [n]);
 
-  // Jumping several places is done one step at a time so every scooter slides through.
-  const jumpTo = (target: number) => {
-    let steps = (target - active + n) % n;
-    if (steps === 0) return;
-    const step: 1 | -1 = steps <= n / 2 ? 1 : -1;
-    if (step === -1) steps = n - steps;
-    for (let k = 0; k < steps; k++) setTimeout(() => go(step), k * 260);
-  };
-
   useEffect(() => {
+    paint();
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still || paused || n < 2) return;
-    const id = setInterval(() => !document.hidden && go(1), INTERVAL);
-    return () => clearInterval(id);
-  }, [paused, go, n]);
+    let raf = 0;
+    let last = performance.now();
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    if (stage.current) io.observe(stage.current);
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 64);
+      last = now;
+      if (jump.current) {
+        const p = Math.min((now - jump.current.t0) / JUMP_MS, 1);
+        pos.current = jump.current.from + (jump.current.to - jump.current.from) * easeInOut(p);
+        if (p === 1) jump.current = null;
+        paint();
+      } else if (!still && visible && n > 1) {
+        speed.current += ((hover.current ? HOVER_SPEED : 1) - speed.current) * Math.min(dt / 400, 1);
+        pos.current += (dt / SLOT_MS) * speed.current;
+        paint();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
+  }, [paint, n]);
 
-  // Moving forward, the item leaving on the left waits off-stage left (-3) then reappears on the right.
-  const offsetOf = (i: number) => {
-    let d = (i - active + n) % n;
-    const lo = dir === 1 ? -3 : -2;
-    if (d > lo + n - 1) d -= n;
-    if (d < lo) d += n;
-    return d;
+  /** Glide the shortest way round to put scooter i (or the next/previous one) in the centre. */
+  const goTo = (i: number) => {
+    let delta = ((((i - pos.current) % n) + n) % n);
+    if (delta > n / 2) delta -= n;
+    jump.current = { from: pos.current, to: pos.current + delta, t0: performance.now() };
   };
-  const offsets = items.map((_, i) => offsetOf(i));
-  useEffect(() => {
-    prevOffsets.current = offsets;
-  });
+  const step = (s: 1 | -1) => goTo(Math.round(pos.current) + s);
 
   const current = items[active];
 
@@ -76,10 +116,9 @@ export default function ShowroomHero({ eyebrow, title, lead, items }: Props) {
       aria-roledescription="carousel"
       aria-label={t("Colour showroom")}
       className="relative isolate overflow-hidden bg-[#07090c] pt-28 text-white md:pt-32"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      ref={stage}
+      onMouseEnter={() => (hover.current = true)}
+      onMouseLeave={() => (hover.current = false)}
     >
       {/* Spotlight, plus a glow that takes the colour in the centre */}
       <div aria-hidden className="absolute inset-0 -z-10">
@@ -103,41 +142,24 @@ export default function ShowroomHero({ eyebrow, title, lead, items }: Props) {
         {/* Horizon where the wheels meet the floor */}
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
         <div className="relative top-[4.6%] mx-auto aspect-[4/3] w-[56%] md:w-[30%]">
-          {items.map((it, i) => {
-            const d = offsets[i];
-            const slot = SLOTS[Math.abs(d)];
-            const jumped = prevOffsets.current.length > 0 && Math.abs(d - prevOffsets.current[i]) > 1;
-            const transition = jumped
-              ? `opacity ${DURATION}ms ${EASE}`
-              : `transform ${DURATION}ms ${EASE}, opacity ${DURATION}ms ${EASE}, filter ${DURATION}ms ${EASE}`;
-            return (
+          {items.map((it, i) => (
               <button
                 key={it.src}
+                ref={(el) => (els.current[i] = el)}
                 type="button"
-                onClick={() => jumpTo(i)}
-                tabIndex={d === 0 ? -1 : 0}
+                onClick={() => goTo(i)}
                 aria-label={t(it.name)}
-                aria-hidden={Math.abs(d) > 2}
-                className="absolute inset-0 origin-bottom cursor-pointer focus-visible:outline-none"
-                style={{
-                  transform: `translateX(${Math.sign(d) * slot.x}%) scale(${slot.scale})`,
-                  opacity: slot.opacity,
-                  filter: `brightness(${slot.bright})`,
-                  zIndex: slot.z,
-                  transition,
-                  pointerEvents: Math.abs(d) > 2 ? "none" : undefined,
-                }}
+                className="absolute inset-0 origin-bottom cursor-pointer will-change-transform focus-visible:outline-none"
               >
                 <img
                   src={it.src}
-                  alt={d === 0 ? t("Trideva scooter in {color}", { color: t(it.name) }) : ""}
+                  alt={i === active ? t("Trideva scooter in {color}", { color: t(it.name) }) : ""}
                   draggable={false}
                   className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_18px_rgba(0,0,0,0.55)]"
                 />
                 <img src={it.src} alt="" aria-hidden draggable={false} className="pointer-events-none absolute left-0 top-[86%] h-full w-full -scale-y-100 object-contain" style={reflection} />
               </button>
-            );
-          })}
+          ))}
         </div>
         </div>
         <div aria-hidden className="h-[16vw] bg-gradient-to-b from-white/[0.03] to-transparent md:h-[9vw]" />
@@ -149,7 +171,7 @@ export default function ShowroomHero({ eyebrow, title, lead, items }: Props) {
           <span key={current?.name} className="inline-block animate-in fade-in slide-in-from-bottom-1 duration-500">{t(current?.name)}</span>
         </p>
         <div className="flex items-center gap-3 rounded-full border border-white/[0.12] bg-white/[0.06] p-1.5 backdrop-blur-xl">
-          <button type="button" onClick={() => go(-1)} aria-label={t("Previous colour")} className="grid h-9 w-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white">
+          <button type="button" onClick={() => step(-1)} aria-label={t("Previous colour")} className="grid h-9 w-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white">
             <ChevronLeft className="h-4 w-4" />
           </button>
           <div className="flex items-center gap-2" role="group" aria-label={t("Colours")}>
@@ -157,7 +179,7 @@ export default function ShowroomHero({ eyebrow, title, lead, items }: Props) {
               <button
                 key={it.src}
                 type="button"
-                onClick={() => jumpTo(i)}
+                onClick={() => goTo(i)}
                 aria-label={t(it.name)}
                 aria-current={i === active}
                 className={cn("h-4 w-4 rounded-full ring-1 ring-white/30 transition-all duration-500", i === active ? "scale-125 ring-2 ring-white ring-offset-2 ring-offset-[#11151b]" : "opacity-70 hover:opacity-100")}
@@ -165,7 +187,7 @@ export default function ShowroomHero({ eyebrow, title, lead, items }: Props) {
               />
             ))}
           </div>
-          <button type="button" onClick={() => go(1)} aria-label={t("Next colour")} className="grid h-9 w-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white">
+          <button type="button" onClick={() => step(1)} aria-label={t("Next colour")} className="grid h-9 w-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white">
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>

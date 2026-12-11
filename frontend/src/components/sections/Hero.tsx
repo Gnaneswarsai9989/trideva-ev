@@ -9,6 +9,7 @@ import { ColorSwatches } from "@/components/product/ProductStage";
 import { assetUrl, catalogSrcSet } from "@/lib/api";
 import { SPEC_LABELS } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import ModelName from "@/components/product/ModelName";
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -174,7 +175,7 @@ export default function Hero() {
                     }}
                     className={cn("rounded-full px-5 py-2 text-sm font-semibold transition", m._id === model._id ? "bg-surface shadow-sm" : "text-foreground/80 hover:text-foreground")}
                   >
-                    {m.name}
+                    <ModelName name={m.name} />
                   </button>
                 ))}
               </div>

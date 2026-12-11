@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { SectionHeader } from "./shared";
 import heroVideo from "@/assets/trideva2.mp4";
 import filmVideoAsset from "@/assets/TRIDEVA.mp4";
+import ModelName from "@/components/product/ModelName";
 
 // ── Brand film ──────────────────────────────────────────
 function LazyVideo({ src }: { src: string }) {
@@ -91,7 +92,7 @@ export function Compare() {
                   return (
                     <th key={m._id} scope="col" className="pb-6 pr-6 text-left align-bottom">
                       {img && <img src={assetUrl(img)} alt="" className="mb-3 h-32 object-contain" />}
-                      <span className="text-xl font-semibold tracking-tight">{m.name}</span>
+                      <span className="text-xl font-semibold tracking-tight"><ModelName name={m.name} /></span>
                     </th>
                   );
                 })}

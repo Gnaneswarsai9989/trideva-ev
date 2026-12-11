@@ -11,6 +11,7 @@ import { usePageTitle } from "@/hooks/use-site";
 import { SPEC_LABELS, type Product } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { cdnImage } from "@/lib/api";
+import ModelName from "@/components/product/ModelName";
 
 const fallbackImg = cdnImage("site/ai-bike.png");
 
@@ -67,7 +68,7 @@ function Model({ p }: { p: Product }) {
 
           <div className="lg:sticky lg:top-24">
             <span className="eyebrow">{t(p.category)}</span>
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">{p.name}</h1>
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl"><ModelName name={p.name} /></h1>
             {p.description && <p className="mt-4 text-base leading-relaxed text-muted-foreground">{t(p.description)}</p>}
             {p.price > 0 && (
               <p className="mt-4 text-xl text-muted-foreground">

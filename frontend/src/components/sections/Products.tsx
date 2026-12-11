@@ -10,6 +10,7 @@ import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import { formatINR } from "@/lib/site";
 import { SPEC_LABELS, type Product } from "@/lib/types";
 import { cdnImage } from "@/lib/api";
+import ModelName from "@/components/product/ModelName";
 
 const fallbackImg = cdnImage("site/ai-bike.png");
 
@@ -46,7 +47,7 @@ function ProductCard({ p }: { p: Product }) {
         )}
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-xl font-semibold tracking-tight">
-            <Link to={`/models/${p.slug}`} className="hover:text-primary">{p.name}</Link>
+            <Link to={`/models/${p.slug}`} className="hover:text-primary"><ModelName name={p.name} /></Link>
           </h3>
           {p.price > 0 && (
             <span className="shrink-0 pt-1.5 text-sm text-muted-foreground">
