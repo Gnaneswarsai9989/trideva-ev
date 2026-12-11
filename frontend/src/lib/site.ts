@@ -21,6 +21,11 @@ export type SiteSettings = {
   /** Brand film: short muted loop and the full film. Empty uses the bundled videos. */
   filmPreview: string;
   filmVideo: string;
+  /** Festive theme from Admin → Themes ("none", "auto" or a theme id). */
+  theme: string;
+  /** Custom greeting; empty uses the theme's own. */
+  themeGreeting: string;
+  themeGreetingOn: boolean;
 };
 
 export const SITE_NAME = "Trideva EV Industries";
@@ -44,6 +49,9 @@ export const defaultSettings: SiteSettings = {
   mapsLink: "https://maps.app.goo.gl/UhjwtX45gyEqupqJ8",
   filmPreview: "",
   filmVideo: "",
+  theme: "none",
+  themeGreeting: "",
+  themeGreetingOn: true,
   facebook: "",
   instagram: "",
   youtube: "",

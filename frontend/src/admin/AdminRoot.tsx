@@ -10,6 +10,7 @@ import MessagesPage from "./pages/MessagesPage";
 import ContentPage from "./pages/ContentPage";
 import TeamPage from "./pages/TeamPage";
 import WebsitePage from "./pages/WebsitePage";
+import ThemesPage from "./pages/ThemesPage";
 import SettingsPage from "./pages/SettingsPage";
 
 export default function AdminRoot() {
@@ -36,6 +37,7 @@ export default function AdminRoot() {
           <Route path="products" element={<ProductsPage />} />
           <Route path="messages" element={<MessagesPage />} />
           <Route path="website" element={<WebsitePage />} />
+          <Route path="themes" element={<ThemesPage />} />
           <Route path="gallery" element={<ContentPage key="gallery" type="gallery" />} />
           <Route path="dealers" element={<ContentPage key="dealers" type="dealers" />} />
           <Route path="testimonials" element={<ContentPage key="testimonials" type="testimonials" />} />

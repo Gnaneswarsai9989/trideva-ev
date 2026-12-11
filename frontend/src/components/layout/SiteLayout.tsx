@@ -9,6 +9,7 @@ import { useReveal } from "@/hooks/use-reveal";
 import { EnquiryProvider, useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import FestiveLayer from "@/components/festive/FestiveLayer";
 
 /** Shows the welcome enquiry popup once per browser session, on the home page. */
 function WelcomePrompt() {
@@ -135,6 +136,7 @@ export default function SiteLayout() {
         <Footer />
       </div>
       <FloatingButtons />
+      <FestiveLayer />
       <ScrollManager />
       <WelcomePrompt />
     </EnquiryProvider>

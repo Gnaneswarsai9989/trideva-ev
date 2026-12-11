@@ -415,4 +415,13 @@ export const zh: Record<string, string> = {
   "10+ years": "10 年以上",
   "Private label": "贴牌",
   "Private-label electric vehicles, fleet orders, export and battery supply, from an Indian EV maker with over 10 years of experience.": "贴牌电动车、车队订单、出口与电池供应，来自拥有 10 年以上经验的印度电动车制造商。",
+
+  // ── Festive themes
+  "Close greeting": "关闭问候",
+  "Merry Christmas from Trideva!": "Trideva 祝您圣诞快乐！",
+  "Happy New Year from Trideva!": "Trideva 祝您新年快乐！",
+  "Happy Sankranti from Trideva!": "Trideva 祝您丰收节（Sankranti）快乐！",
+  "Happy Diwali from Trideva!": "Trideva 祝您排灯节快乐！",
+  "Happy Holi from Trideva!": "Trideva 祝您洒红节快乐！",
+  "Jai Hind from Trideva!": "Trideva 向您致意：印度万岁！",
 };

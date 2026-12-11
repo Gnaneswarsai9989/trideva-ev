@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
-  Bike, ExternalLink, Globe, HelpCircle, Images, Inbox, LayoutDashboard, LogOut, MapPin, Menu, MessageSquareQuote, Settings, UserCog, Users, X,
+  Bike, ExternalLink, Globe, HelpCircle, Images, Inbox, LayoutDashboard, LogOut, MapPin, Menu, MessageSquareQuote, Settings, Sparkles, UserCog, Users, X,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -32,6 +32,7 @@ const groups: { title?: string; items: NavItem[] }[] = [
       { to: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
       { to: "/admin/faqs", label: "FAQs", icon: HelpCircle },
       { to: "/admin/website", label: "Website", icon: Globe },
+      { to: "/admin/themes", label: "Themes", icon: Sparkles },
     ],
   },
   {

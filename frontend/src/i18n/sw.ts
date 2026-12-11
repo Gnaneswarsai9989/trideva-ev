@@ -423,4 +423,13 @@ export const sw: Record<string, string> = {
   "10+ years": "Miaka 10+",
   "Private label": "Chapa yako",
   "Private-label electric vehicles, fleet orders, export and battery supply, from an Indian EV maker with over 10 years of experience.": "Magari ya umeme kwa chapa yako, oda za magari mengi, usafirishaji nje na betri, kutoka kwa mtengenezaji wa India mwenye uzoefu wa zaidi ya miaka 10.",
+
+  // ── Festive themes
+  "Close greeting": "Funga salamu",
+  "Merry Christmas from Trideva!": "Heri ya Krismasi kutoka Trideva!",
+  "Happy New Year from Trideva!": "Heri ya Mwaka Mpya kutoka Trideva!",
+  "Happy Sankranti from Trideva!": "Heri ya Sankranti kutoka Trideva!",
+  "Happy Diwali from Trideva!": "Heri ya Diwali kutoka Trideva!",
+  "Happy Holi from Trideva!": "Heri ya Holi kutoka Trideva!",
+  "Jai Hind from Trideva!": "Jai Hind kutoka Trideva!",
 };

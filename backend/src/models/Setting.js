@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import { z } from "zod";
 
 const S = (d = "") => ({ type: String, default: d, trim: true });
+export const THEMES = ["none", "auto", "christmas", "newyear", "sankranti", "diwali", "holi", "tricolour"];
 
 const settingSchema = new mongoose.Schema(
   {
@@ -30,6 +31,10 @@ const settingSchema = new mongoose.Schema(
     // Brand film on the home page. Empty uses the videos bundled with the website.
     filmPreview: S(),
     filmVideo: S(),
+    // Festive decoration on the public site (snow, fireworks, kites…). "auto" follows the calendar.
+    theme: { type: String, enum: THEMES, default: "none" },
+    themeGreeting: S(), // empty uses the theme's own greeting
+    themeGreetingOn: { type: Boolean, default: true },
   },
   { timestamps: true, versionKey: false }
 );
@@ -69,5 +74,8 @@ export const settingsSchema = z
     youtube: link,
     filmPreview: video,
     filmVideo: video,
+    theme: z.enum(THEMES),
+    themeGreeting: str(120),
+    themeGreetingOn: z.boolean(),
   })
   .partial();
