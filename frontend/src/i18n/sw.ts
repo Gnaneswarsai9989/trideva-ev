@@ -65,8 +65,8 @@ export const sw: Record<string, string> = {
   "Photo coming soon": "Picha inakuja hivi karibuni",
   "{name} in detail": "{name} kwa undani",
   "See the {name}": "Tazama {name}",
-  "Two electric scooters, six colours each. Pick a colour, compare the details and book a test ride.":
-    "Skuta mbili za umeme, rangi sita kila moja. Chagua rangi, linganisha maelezo na uweke miadi ya kujaribu.",
+  "Two electric scooters, six colours each. Pick a colour and compare the details.":
+    "Skuta mbili za umeme, kila moja ina rangi sita. Chagua rangi na ulinganishe maelezo.",
   "Not listed": "Haijaorodheshwa",
   Colours: "Rangi",
   "Model comparison table": "Jedwali la kulinganisha modeli",

@@ -28,6 +28,7 @@ const settingSchema = new mongoose.Schema(
     facebook: S("https://www.facebook.com/share/1Be4dMYjwG/"),
     instagram: S("https://www.instagram.com/tridevaev?igsh=ZXgzOTRlNWdncjU1"),
     youtube: S("https://youtube.com/@tridevaev?si=gkgiPisakwcUYFBE"),
+    x: S(), // X (Twitter) profile link; empty hides the icon
     // Brand film on the home page. Empty uses the videos bundled with the website.
     filmPreview: S(),
     filmVideo: S(),
@@ -72,6 +73,7 @@ export const settingsSchema = z
     facebook: link,
     instagram: link,
     youtube: link,
+    x: link,
     filmPreview: video,
     filmVideo: video,
     theme: z.enum(THEMES),

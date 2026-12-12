@@ -1,23 +1,30 @@
 import { useI18n } from "@/i18n";
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, Youtube } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { SITE_NAME, telHref } from "@/lib/site";
 import { useSettings } from "@/hooks/use-site";
 import { usePublicProducts } from "@/hooks/use-products";
 import { NAV } from "./Navbar";
-import { assetUrl, cdnImage } from "@/lib/api";
+import logo from "@/assets/brand/trideva-emblem.webp";
+import SocialIcons from "./SocialIcons";
 
-const logo = assetUrl(cdnImage("site/logo-96.webp"));
+/** One contact line with a coloured icon in front. */
+function ContactRow({ icon: Icon, color, children }: { icon: LucideIcon; color: string; children: ReactNode }) {
+  return (
+    <li className="flex items-start gap-3">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-white shadow-md shadow-black/30" style={{ background: color }}>
+        <Icon className="h-4 w-4" />
+      </span>
+      <span className="min-w-0 pt-1.5 leading-snug">{children}</span>
+    </li>
+  );
+}
 
 export default function Footer() {
   const { t } = useI18n();
   const s = useSettings();
   const { data: products } = usePublicProducts();
-  const socials = [
-    { icon: Facebook, href: s.facebook, label: "Facebook" },
-    { icon: Instagram, href: s.instagram, label: "Instagram" },
-    { icon: Youtube, href: s.youtube, label: "YouTube" },
-  ].filter((x) => x.href);
   const heading = "text-sm font-semibold text-white";
   const link = "text-white/70 transition hover:text-white";
 
@@ -34,13 +41,7 @@ export default function Footer() {
               <span className="text-lg font-semibold">{SITE_NAME}</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">{t("Electric mobility from Nellore, Andhra Pradesh.")} {t(s.tagline)}</p>
-            <div className="mt-5 flex gap-2">
-              {socials.map(({ icon: I, href, label }) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition hover:bg-white/20">
-                  <I className="h-[18px] w-[18px]" />
-                </a>
-              ))}
-            </div>
+            <SocialIcons className="mt-6" links={{ instagram: s.instagram, facebook: s.facebook, x: s.x, youtube: s.youtube }} />
           </div>
           <div>
             <h2 className={heading}>{t("Explore")}</h2>
@@ -60,12 +61,29 @@ export default function Footer() {
           </div>
           <div>
             <h2 className={heading}>{t("Contact")}</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {s.email && <li><a href={`mailto:${s.email}`} className={link}>{s.email}</a></li>}
+            <ul className="mt-4 space-y-3 text-sm">
+              {s.email && (
+                <ContactRow icon={Mail} color="linear-gradient(135deg,#f97316,#ea4335)">
+                  <a href={`mailto:${s.email}`} className={`${link} break-all`}>{s.email}</a>
+                </ContactRow>
+              )}
               {s.phones.map((p) => (
-                <li key={p}><a href={telHref(p)} className={link}>{p}</a></li>
+                <ContactRow key={p} icon={Phone} color="linear-gradient(135deg,#34d399,#16a34a)">
+                  <a href={telHref(p)} className={link}>{p}</a>
+                </ContactRow>
               ))}
-              <li className="text-white/70">{s.addressLines.join(", ")}</li>
+              {s.hours && (
+                <ContactRow icon={Clock} color="linear-gradient(135deg,#fbbf24,#d97706)">
+                  <span className="text-white/70">{t(s.hours)}</span>
+                </ContactRow>
+              )}
+              <ContactRow icon={MapPin} color="linear-gradient(135deg,#60a5fa,#2563eb)">
+                {s.mapsLink ? (
+                  <a href={s.mapsLink} target="_blank" rel="noreferrer" className={link}>{s.addressLines.join(", ")}</a>
+                ) : (
+                  <span className="text-white/70">{s.addressLines.join(", ")}</span>
+                )}
+              </ContactRow>
             </ul>
           </div>
         </div>

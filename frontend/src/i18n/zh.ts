@@ -65,8 +65,8 @@ export const zh: Record<string, string> = {
   "Photo coming soon": "图片即将上线",
   "{name} in detail": "{name} 详解",
   "See the {name}": "查看 {name}",
-  "Two electric scooters, six colours each. Pick a colour, compare the details and book a test ride.":
-    "两款电动踏板车，每款六种颜色。选择颜色、比较细节并预约试驾。",
+  "Two electric scooters, six colours each. Pick a colour and compare the details.":
+    "两款电动踏板车，每款六种颜色。选择颜色，比较细节。",
   "Not listed": "未列出",
   Colours: "颜色",
   "Model comparison table": "车型对比表",

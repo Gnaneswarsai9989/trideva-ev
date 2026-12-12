@@ -178,6 +178,7 @@ export default function WebsitePage() {
           {field("facebook", "Facebook", { type: "url" })}
           {field("instagram", "Instagram", { type: "url" })}
           {field("youtube", "YouTube", { type: "url" })}
+          {field("x", "X (Twitter)", { type: "url", placeholder: "https://x.com/…", hint: "Leave empty to hide the icon." })}
         </Group>
       </div>
     </form>

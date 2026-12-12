@@ -102,12 +102,6 @@ function Model({ p }: { p: Product }) {
               <button className="btn-brand flex-1" onClick={() => openEnquiry({ type: "product", product: p, color: color?.name })}>
                 {t("Enquire now")}
               </button>
-              <button
-                className="btn-glass flex-1"
-                onClick={() => openEnquiry({ type: "test-ride", product: p, color: color?.name, title: t("Test ride the {name}", { name: p.name }) })}
-              >
-                {t("Book a test ride")}
-              </button>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">
               {t("Images are for representation. Badging, finish and equipment may differ on the actual vehicle.")}

@@ -105,7 +105,7 @@ const orgLd = (req, s) => ({
   "@type": "Organization",
   name: SITE,
   url: origin(req) + "/",
-  logo: abs(req, "/apple-touch-icon.png"),
+  logo: abs(req, "/apple-touch-icon.png?v=2"),
   email: s.email || undefined,
   telephone: s.phones[0],
   address: { "@type": "PostalAddress", streetAddress: s.addressLines.slice(0, 2).join(", "), addressLocality: "Nellore", addressRegion: "Andhra Pradesh", postalCode: "524314", addressCountry: "IN" },
@@ -158,11 +158,9 @@ function heroImage(products) {
   return { src, srcset: m && !m[1].endsWith("-sm") ? `${m[1]}-sm.webp 700w, ${src} 1400w` : "", sizes: "(min-width: 1280px) 60vw, 100vw" };
 }
 
-// Share image: on Cloudinary once npm run migrate:cloudinary has run, else frontend/public.
-// Kept as JPG (no f_auto) since some social sites can't read WEBP/AVIF.
-const OG_IMAGE = env.cloudinary.enabled
-  ? `https://res.cloudinary.com/${env.cloudinary.cloudName}/image/upload/q_auto/trideva-ev/site/og-image.jpg`
-  : "/og-image.jpg";
+// Share image, served from frontend/public. Kept as JPG since some social sites can't read WEBP/AVIF.
+// Bump ?v= when the picture changes so WhatsApp, Facebook and others fetch the new one.
+const OG_IMAGE = "/og-image.jpg?v=2";
 
 // ── Routes ───────────────────────────────────────────────
 function page(req, data) {

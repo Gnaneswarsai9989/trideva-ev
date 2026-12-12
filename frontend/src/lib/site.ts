@@ -18,6 +18,8 @@ export type SiteSettings = {
   facebook: string;
   instagram: string;
   youtube: string;
+  /** X (Twitter) profile link. */
+  x: string;
   /** Brand film: short muted loop and the full film. Empty uses the bundled videos. */
   filmPreview: string;
   filmVideo: string;
@@ -55,6 +57,7 @@ export const defaultSettings: SiteSettings = {
   facebook: "",
   instagram: "",
   youtube: "",
+  x: "",
 };
 
 type Base = { _id: string; isActive: boolean; sortOrder: number };

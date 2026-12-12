@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { usePublicProducts } from "@/hooks/use-products";
 import { useSettings } from "@/hooks/use-site";
-import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import { ColorSwatches } from "@/components/product/ProductStage";
 import { assetUrl, catalogSrcSet } from "@/lib/api";
 import { SPEC_LABELS } from "@/lib/types";
@@ -40,7 +39,6 @@ function useParallax<T extends HTMLElement>() {
 export default function Hero() {
   const { t } = useI18n();
   const s = useSettings();
-  const { openEnquiry } = useEnquiry();
   const { data, isPending } = usePublicProducts();
   const stage = useParallax<HTMLElement>();
   const models = (data ?? [])
@@ -144,9 +142,6 @@ export default function Hero() {
             <Link to={model ? `/models/${model.slug}` : "/models"} className="btn-primary group">
               {model ? t("Explore {name}", { name: model.name }) : t("Explore models")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <button className="btn-glass" onClick={() => openEnquiry({ type: "test-ride", product: model, color: color?.name, title: t("Book a test ride") })}>
-              {t("Book a test ride")}
-            </button>
           </div>
         </div>
         {specs.length > 0 && (

@@ -6,12 +6,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { api } from "@/lib/api";
 import { useAuth } from "./AuthProvider";
 import { Spinner } from "./components/ui";
-import { assetUrl, cdnImage } from "@/lib/api";
+import { api } from "@/lib/api";
+import logo from "@/assets/brand/trideva-emblem.webp";
 
-const logo = assetUrl(cdnImage("site/ev-logo.png"));
 
 type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean; badge?: "messages"; adminOnly?: boolean };
 

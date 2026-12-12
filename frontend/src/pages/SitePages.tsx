@@ -39,7 +39,7 @@ export function ModelsPage() {
   usePageTitle("Models");
   return (
     <>
-      <PageHero variant="split" eyebrow={t("StormX and Gravix")} chips={[t("Six colours each"), t("Top speed 25 km/h"), t("48 V to 72 V")]} title={t("Find your ride.")} lead={t("Two electric scooters, six colours each. Pick a colour, compare the details and book a test ride.")} image={photo("frosted-royal-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Frosted Royal Blue") })} tint="#16338f" />
+      <PageHero variant="split" eyebrow={t("StormX and Gravix")} chips={[t("Six colours each"), t("Top speed 25 km/h"), t("48 V to 72 V")]} title={t("Find your ride.")} lead={t("Two electric scooters, six colours each. Pick a colour and compare the details.")} image={photo("frosted-royal-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Frosted Royal Blue") })} tint="#16338f" />
       <Products />
       <Compare />
     </>

@@ -3,12 +3,10 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle, { useSiteTheme } from "./ThemeToggle";
-import { assetUrl, cdnImage } from "@/lib/api";
+import logo from "@/assets/brand/trideva-emblem.webp";
 
-const logo = assetUrl(cdnImage("site/logo-96.webp"));
 
 export const NAV = [
   { to: "/", label: "Home" },
@@ -24,16 +22,11 @@ export const NAV = [
 export default function Navbar() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
-  const { openEnquiry } = useEnquiry();
   const { pathname } = useLocation();
   const theme = useSiteTheme();
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const testRide = () => {
-    setOpen(false);
-    openEnquiry({ type: "test-ride", title: t("Book a test ride") });
-  };
 
   return (
     <header className="sticky top-0 z-50 h-0 px-3 sm:px-5">
@@ -69,9 +62,6 @@ export default function Navbar() {
         <div className="flex items-center gap-1">
           <ThemeToggle {...theme} />
           <LanguageSwitcher />
-          <button onClick={testRide} className="hidden rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-all hover:bg-foreground/85 active:scale-95 sm:inline-flex lg:hidden xl:inline-flex">
-            {t("Book a test ride")}
-          </button>
           <button
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-line/5 lg:hidden"
             onClick={() => setOpen((o) => !o)}
@@ -100,9 +90,6 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <button className="btn-primary mt-2 w-full" onClick={testRide}>
-            {t("Book a test ride")}
-          </button>
         </div>
       )}
     </header>

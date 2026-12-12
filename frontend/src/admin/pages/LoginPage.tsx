@@ -2,9 +2,8 @@ import { useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Loader2, Lock } from "lucide-react";
 import { useAuth } from "../AuthProvider";
-import { assetUrl, cdnImage } from "@/lib/api";
+import logo from "@/assets/brand/trideva-logo.webp";
 
-const logo = assetUrl(cdnImage("site/ev-logo.png"));
 
 export default function LoginPage() {
   const { user, login } = useAuth();
@@ -41,10 +40,8 @@ export default function LoginPage() {
 
       <form onSubmit={submit} className="glass-strong relative w-full max-w-sm rounded-5xl p-8 animate-fade-up">
         <div className="flex flex-col items-center text-center">
-          <span className="grid h-16 w-16 place-items-center rounded-3xl bg-white shadow-md ring-1 ring-black/5">
-            <img src={logo} alt="" className="h-11 w-11 object-contain" />
-          </span>
-          <h1 className="mt-5 text-2xl font-semibold tracking-tight">Sign in to Trideva</h1>
+          <img src={logo} alt="Trideva EV Industries" className="h-28 w-auto object-contain" />
+          <h1 className="mt-6 text-2xl font-semibold tracking-tight">Sign in to Trideva</h1>
           <p className="mt-1 text-sm text-muted-foreground">Admin console</p>
         </div>
 
