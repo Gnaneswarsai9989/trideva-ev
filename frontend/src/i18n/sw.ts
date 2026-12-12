@@ -432,4 +432,20 @@ export const sw: Record<string, string> = {
   "Happy Diwali from Trideva!": "Heri ya Diwali kutoka Trideva!",
   "Happy Holi from Trideva!": "Heri ya Holi kutoka Trideva!",
   "Jai Hind from Trideva!": "Jai Hind kutoka Trideva!",
+
+  // ── Events
+  "Events": "Matukio",
+  "Moments with Trideva": "Matukio na Trideva",
+  "Launches, rides and celebrations from Trideva, on video.": "Uzinduzi, safari na sherehe za Trideva, kwa video.",
+  "Events are coming soon.": "Matukio yanakuja hivi karibuni.",
+  "Follow us on Instagram for the latest from Trideva.": "Tufuate kwenye Instagram kwa habari mpya za Trideva.",
+  "Watch on Instagram": "Tazama kwenye Instagram",
+  "Watch on YouTube": "Tazama kwenye YouTube",
+  "Watch video": "Tazama video",
+  "Play {title}": "Cheza {title}",
+  "Latest": "Mpya zaidi",
+  "More events": "Matukio zaidi",
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "Video": "Video",
 };

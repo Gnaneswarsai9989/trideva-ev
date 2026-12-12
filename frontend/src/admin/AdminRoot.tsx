@@ -42,6 +42,7 @@ export default function AdminRoot() {
           <Route path="dealers" element={<ContentPage key="dealers" type="dealers" />} />
           <Route path="testimonials" element={<ContentPage key="testimonials" type="testimonials" />} />
           <Route path="faqs" element={<ContentPage key="faqs" type="faqs" />} />
+          <Route path="events" element={<ContentPage key="events" type="events" />} />
           <Route path="team" element={<TeamPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />

@@ -16,6 +16,9 @@ const text = (max, required) =>
 const image = z.union([imagePath, z.literal("")]).optional();
 const link = z.union([z.string().trim().regex(/^https?:\/\/\S+$/i, "Links must start with https://"), z.literal("")]).optional();
 
+const media = z.string().trim().max(1000).regex(/^(\/uploads\/[\w./-]+|https?:\/\/\S+)$/i, "Add an Instagram or YouTube link, or upload a video");
+const day = z.union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a valid date"), z.literal("")]).optional();
+
 const S = { type: String, default: "", trim: true };
 const R = { type: String, required: true, trim: true };
 
@@ -48,4 +51,16 @@ export const CONTENT = {
     email: z.union([z.string().trim().toLowerCase().email("Enter a valid email"), z.literal("")]).optional(),
     mapUrl: link,
   }),
+  // Video stories: an Instagram/YouTube link or an uploaded video, with a heading and text.
+  events: def(model("Event", { title: R, description: S, video: R, image: S, date: S, location: S }), {
+    title: text(140, true),
+    description: text(3000),
+    video: media,
+    image,
+    date: day,
+    location: text(120),
+  }),
 };
+
+/** Fields in content items that can hold an uploaded file. */
+export const MEDIA_FIELDS = ["image", "video"];

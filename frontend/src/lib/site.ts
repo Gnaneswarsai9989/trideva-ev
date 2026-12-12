@@ -65,7 +65,9 @@ export type Faq = Base & { question: string; answer: string };
 export type Testimonial = Base & { name: string; city: string; product: string; text: string; rating: number; image: string };
 export type GalleryImage = Base & { title: string; image: string; fit: "cover" | "contain" };
 export type Dealer = Base & { name: string; city: string; state: string; address: string; phone: string; email: string; mapUrl: string };
-export type ContentMap = { faqs: Faq; testimonials: Testimonial; gallery: GalleryImage; dealers: Dealer };
+/** A video story: Instagram/YouTube link or uploaded video, with a heading and text. */
+export type EventItem = Base & { title: string; description: string; video: string; image: string; date: string; location: string };
+export type ContentMap = { faqs: Faq; testimonials: Testimonial; gallery: GalleryImage; dealers: Dealer; events: EventItem };
 export type ContentType = keyof ContentMap;
 
 export const telHref = (p: string) => `tel:${p.replace(/[^\d+]/g, "")}`;

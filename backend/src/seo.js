@@ -65,6 +65,7 @@ const NAV = [
   ["/about", "About"],
   ["/b2b", "B2B"],
   ["/batteries", "Batteries"],
+  ["/events", "Events"],
   ["/dealers", "Dealers"],
   ["/contact", "Contact"],
 ];
@@ -208,6 +209,7 @@ function page(req, data) {
     "/about": ["About us", ABOUT, `<h1>About Trideva</h1><p>${esc(ABOUT)}</p><p>Our name draws from the three supreme powers in Hinduism (Brahma, Vishnu and Shiva), standing for creation, preservation and transformation.</p>`],
     "/b2b": ["B2B and business orders", "Private-label electric vehicles from an Indian EV maker with over 10 years of experience: your logo, colours and graphics on selected models. Fleet orders, export to Africa and international markets, and lithium-ion battery supply.", `<h1>Trideva for business</h1><p>Trideva EV Industries is an Indian electric vehicle manufacturer with over 10 years of experience in the EV industry. We supply electric vehicles to businesses across India and export to African countries and other international markets.</p><h2>Private-label manufacturing</h2><p>Choose from the electric vehicle models in our catalogue and bring them to market under your own brand. Customise selected models with your company logo, brand colours and graphics. If you need specific features or configurations, we review your requirements and confirm what is possible for your chosen model.</p><p>We welcome enquiries from companies, dealers, distributors and importers.</p><ul><li>Delivery and fleets</li><li>Companies and institutions</li><li>Distributors</li><li>Export</li><li>Lithium-ion battery packs for vehicle makers</li></ul>`],
     "/batteries": ["Lithium-ion batteries, 1.2 kWh to 6 kWh", "Trideva manufactures lithium-ion battery packs from 1.2 kWh to 6 kWh for electric vehicles. Bulk and custom orders on request.", `<h1>Lithium-ion batteries</h1><p>We manufacture lithium-ion battery packs from 1.2 kWh to 6 kWh, for our scooters and for your business. Bulk and custom orders on request.</p>`],
+    "/events": ["Events and videos", "Launches, rides and celebrations from Trideva EV Industries, on video.", `<h1>Events</h1><p>Launches, rides and celebrations from Trideva, on video.</p>`],
     "/dealers": ["Dealers and dealerships", "Find a Trideva electric scooter dealer near you, or apply to become a Trideva dealer in your city.", `<h1>Dealers</h1><p>Find a Trideva dealer near you, or bring the brand to your own city.</p>`],
     "/contact": ["Contact us", `Contact ${SITE} in Nellore, Andhra Pradesh: call ${s.phones[0] || ""}${s.email ? ` or email ${s.email}` : ""}.`, `<h1>Let's talk</h1>${contactHtml(s)}${faqHtml(faqs)}`],
   }[p];

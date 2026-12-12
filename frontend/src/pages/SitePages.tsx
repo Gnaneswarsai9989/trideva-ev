@@ -8,6 +8,7 @@ import { Compare, Dealers, FaqList, Film, Gallery, Testimonials } from "@/compon
 import ScrollStory, { FeatureMarquee } from "@/components/sections/ScrollStory";
 import { PageHero } from "@/components/sections/shared";
 import ShowroomHero from "@/components/sections/Showroom";
+import Events from "@/components/sections/Events";
 import { B2B, Batteries } from "@/components/sections/Business";
 import { usePageTitle } from "@/hooks/use-site";
 import { assetUrl, cdnImage } from "@/lib/api";
@@ -122,6 +123,17 @@ export function BatteriesPage() {
     <>
       <PageHero variant="center" eyebrow={t("Made by Trideva")} chips={["1.2 – 6 kWh", t("Lithium-ion"), t("Bulk orders")]} title={t("Lithium-ion batteries.")} lead={t("We manufacture lithium-ion battery packs from 1.2 kWh to 6 kWh, for our scooters and for your business.")} tint="#0f9f6e" tint2="#19a7c4" />
       <Batteries />
+    </>
+  );
+}
+
+export function EventsPage() {
+  const { t } = useI18n();
+  usePageTitle("Events");
+  return (
+    <>
+      <PageHero variant="center" eyebrow={t("Moments with Trideva")} title={t("Events")} lead={t("Launches, rides and celebrations from Trideva, on video.")} tint="#d6249f" tint2="#285AEB" />
+      <Events />
     </>
   );
 }

@@ -424,4 +424,20 @@ export const zh: Record<string, string> = {
   "Happy Diwali from Trideva!": "Trideva 祝您排灯节快乐！",
   "Happy Holi from Trideva!": "Trideva 祝您洒红节快乐！",
   "Jai Hind from Trideva!": "Trideva 向您致意：印度万岁！",
+
+  // ── Events
+  "Events": "活动",
+  "Moments with Trideva": "Trideva 精彩时刻",
+  "Launches, rides and celebrations from Trideva, on video.": "Trideva 的发布会、骑行与庆典视频。",
+  "Events are coming soon.": "活动即将上线。",
+  "Follow us on Instagram for the latest from Trideva.": "关注我们的 Instagram，获取 Trideva 最新动态。",
+  "Watch on Instagram": "在 Instagram 上观看",
+  "Watch on YouTube": "在 YouTube 上观看",
+  "Watch video": "观看视频",
+  "Play {title}": "播放：{title}",
+  "Latest": "最新",
+  "More events": "更多活动",
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "Video": "视频",
 };

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Eye, EyeOff, Images, Loader2, MapPin, MessageSquareQuote, Pencil, Plus, HelpCircle, Trash2 } from "lucide-react";
+import { Clapperboard, Eye, EyeOff, Images, Loader2, MapPin, MessageSquareQuote, Pencil, Plus, HelpCircle, Trash2, Upload } from "lucide-react";
+import { parseVideo, PLATFORM_LABEL } from "@/lib/video";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
@@ -21,11 +22,27 @@ import { useAuth } from "../AuthProvider";
 import { UploadTile } from "../components/ProductEditors";
 import { EmptyState, PageHeader, Panel, Spinner } from "../components/ui";
 
-type Field = { key: string; label: string; kind?: "textarea" | "image" | "rating" | "fit" | "email" | "url"; required?: boolean; placeholder?: string };
+type Field = { key: string; label: string; kind?: "textarea" | "image" | "rating" | "fit" | "email" | "url" | "video" | "date"; required?: boolean; placeholder?: string; hint?: string };
 type Item = Record<string, string | number | boolean> & { _id: string; isActive: boolean; sortOrder: number };
 type Config = { title: string; one: string; description: string; icon: React.ElementType; fields: Field[]; primary: string; secondary: (i: Item) => string };
 
 const CONFIG: Record<ContentType, Config> = {
+  events: {
+    title: "Events",
+    one: "event",
+    description: "Videos on the Events page, newest date first. Paste an Instagram or YouTube link, or upload a video.",
+    icon: Clapperboard,
+    primary: "title",
+    secondary: (i) => [i.date, i.location, PLATFORM_LABEL[parseVideo(String(i.video)).kind]].filter(Boolean).join(" · "),
+    fields: [
+      { key: "title", label: "Heading", required: true, placeholder: "StormX launch in Nellore" },
+      { key: "video", label: "Video", kind: "video", required: true, placeholder: "https://www.instagram.com/reel/…", hint: "Instagram reel or post, YouTube (also Shorts), or upload an MP4. Instagram posts must be public." },
+      { key: "description", label: "Text", kind: "textarea" },
+      { key: "date", label: "Date", kind: "date" },
+      { key: "location", label: "Place", placeholder: "Nellore" },
+      { key: "image", label: "Cover picture (optional)", kind: "image" },
+    ],
+  },
   gallery: {
     title: "Gallery",
     one: "photo",
@@ -85,6 +102,46 @@ const CONFIG: Record<ContentType, Config> = {
     ],
   },
 };
+
+const MAX_VIDEO_MB = 100;
+
+/** Video link box with an upload button, and a note saying what kind of link it recognised. */
+function VideoInput({ id, value, onChange, required, placeholder }: { id: string; value: string; onChange: (v: string) => void; required?: boolean; placeholder?: string }) {
+  const [busy, setBusy] = useState(false);
+  const kind = value.trim() ? parseVideo(value).kind : null;
+  async function upload(file?: File) {
+    if (!file) return;
+    if (file.size > MAX_VIDEO_MB * 1024 * 1024) return toast.error(`Videos must be under ${MAX_VIDEO_MB} MB`);
+    setBusy(true);
+    try {
+      const fd = new FormData();
+      fd.append("video", file);
+      const { url } = await api<{ url: string }>("/admin/uploads/video", { method: "POST", body: fd });
+      onChange(url);
+      toast.success("Video uploaded");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="space-y-2">
+      <div className="flex gap-2">
+        <input id={id} className="glass-input text-sm" placeholder={placeholder} required={required} value={value} onChange={(e) => onChange(e.target.value)} />
+        <label className={cn("btn-pill shrink-0 cursor-pointer bg-white px-4 text-sm ring-1 ring-black/10 hover:bg-white/80", busy && "pointer-events-none opacity-60")}>
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />} {busy ? "Uploading…" : "Upload"}
+          <input type="file" hidden accept="video/mp4,video/webm,video/quicktime" onChange={(e) => upload(e.target.files?.[0])} />
+        </label>
+      </div>
+      {kind && (
+        <p className={cn("text-xs font-medium", kind === "link" ? "text-amber-700" : "text-emerald-700")}>
+          {kind === "link" ? "Not an Instagram or YouTube link: visitors will get a button to open it." : `${PLATFORM_LABEL[kind]} video recognised ✓`}
+        </p>
+      )}
+    </div>
+  );
+}
 
 const blank = (c: Config, sortOrder: number) =>
   ({ ...Object.fromEntries(c.fields.map((f) => [f.key, f.kind === "rating" ? 5 : f.kind === "fit" ? "cover" : ""])), isActive: true, sortOrder }) as Omit<Item, "_id">;
@@ -166,6 +223,8 @@ export default function ContentPage({ type }: { type: ContentType }) {
             <input id={f.key} className="glass-input text-sm" placeholder="or paste an image link" required={f.required} value={String(value)} onChange={(e) => set(e.target.value)} />
           </div>
         );
+      case "video":
+        return <VideoInput id={f.key} value={String(value)} onChange={(v) => set(v)} required={f.required} placeholder={f.placeholder} />;
       default:
         return <input id={f.key} className="glass-input" type={f.kind ?? "text"} placeholder={f.placeholder} required={f.required} value={String(value)} onChange={(e) => set(e.target.value)} />;
     }
@@ -222,6 +281,7 @@ export default function ContentPage({ type }: { type: ContentType }) {
               <div key={f.key} className="space-y-1.5">
                 <label htmlFor={f.key} className="text-[13px] font-medium text-foreground/80">{f.label}{f.required && " *"}</label>
                 {input(f)}
+                {f.hint && <p className="text-xs text-muted-foreground">{f.hint}</p>}
               </div>
             ))}
             <div className="flex flex-wrap items-center gap-6">

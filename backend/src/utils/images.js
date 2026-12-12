@@ -68,6 +68,7 @@ const isUsed = async (url) =>
   (await Product.exists({ $or: [{ image: url }, { "colors.images": url }, { "gallery.image": url }] })) ||
   (await CONTENT.gallery.Model.exists({ image: url })) ||
   (await CONTENT.testimonials.Model.exists({ image: url })) ||
+  (await CONTENT.events.Model.exists({ $or: [{ image: url }, { video: url }] })) ||
   (await Setting.exists({ $or: SETTING_MEDIA.map((k) => ({ [k]: url })) }));
 
 /**

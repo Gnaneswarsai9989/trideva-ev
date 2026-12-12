@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { CONTENT } from "../models/content.js";
+import { CONTENT, MEDIA_FIELDS } from "../models/content.js";
 import { getSettings, Setting } from "../models/Setting.js";
 import { AppError } from "../utils/AppError.js";
 import { validate } from "../middleware/validate.js";
@@ -33,17 +33,17 @@ export async function create(req, res) {
 export async function update(req, res) {
   const item = await req.content.Model.findById(req.params.id);
   if (!item) throw new AppError("Item not found", 404);
-  const before = item.image;
+  const before = MEDIA_FIELDS.map((k) => item[k]);
   item.set(req.body);
   await item.save();
-  if (before && before !== item.image) await removeUnusedImages([before]);
+  await removeUnusedImages(before.filter((url, i) => url && url !== item[MEDIA_FIELDS[i]]));
   res.json({ item });
 }
 
 export async function remove(req, res) {
   const item = await req.content.Model.findByIdAndDelete(req.params.id);
   if (!item) throw new AppError("Item not found", 404);
-  if (item.image) await removeUnusedImages([item.image]);
+  await removeUnusedImages(MEDIA_FIELDS.map((k) => item[k]));
   res.json({ message: "Deleted" });
 }
 

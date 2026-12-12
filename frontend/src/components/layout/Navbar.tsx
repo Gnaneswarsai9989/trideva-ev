@@ -15,6 +15,7 @@ export const NAV = [
   { to: "/about", label: "About" },
   { to: "/b2b", label: "B2B" },
   { to: "/batteries", label: "Batteries" },
+  { to: "/events", label: "Events" },
   { to: "/dealers", label: "Dealers" },
   { to: "/contact", label: "Contact" },
 ];
