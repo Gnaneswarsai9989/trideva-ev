@@ -1,23 +1,45 @@
 import { useI18n } from "@/i18n";
 import { Link } from "react-router-dom";
-import { ArrowRight, Globe, Handshake, Leaf, Lightbulb, ShieldCheck } from "lucide-react";
+import { ArrowRight, BatteryCharging, Bike, Factory, Gauge, Globe, Handshake, KeyRound, Palette, Sparkles, Zap } from "lucide-react";
 import { assetUrl, cdnImage } from "@/lib/api";
+import emblem3d from "@/assets/about/emblem-3d.webp";
+import keyFull from "@/assets/about/key.webp";
+import keyClose from "@/assets/about/key-closeup.webp";
 
 const c = (n: string) => assetUrl(cdnImage(`catalog/${n}.webp`));
 
-const trinity = [
-  { name: "Brahma", meaning: "Creation", text: "The first spark of an idea: engineering new mobility from the ground up." },
-  { name: "Vishnu", meaning: "Preservation", text: "Protecting the planet with clean, sustainable transport for generations." },
-  { name: "Shiva", meaning: "Transformation", text: "Driving a worldwide shift from combustion to electric." },
+/** Figures from the 2026 brochure. */
+const stats = [
+  { icon: Bike, value: "2", label: "Scooter models", note: "StormX & GraviX" },
+  { icon: Palette, value: "12", label: "Colour options", note: "Six for each model" },
+  { icon: BatteryCharging, value: "1.2–6 kWh", label: "Lithium-ion packs", note: "Built in-house, bulk & custom" },
+  { icon: Gauge, value: "50–250 km", label: "Range per charge", note: "StormX up to 250 km, GraviX up to 150 km" },
 ];
 
-const values = [
-  { icon: Lightbulb, title: "Innovate continuously", text: "Cutting-edge EV and energy technology that sets new benchmarks." },
-  { icon: ShieldCheck, title: "Deliver excellence", text: "The highest standards in quality, safety and performance." },
-  { icon: Handshake, title: "Empower partnerships", text: "Transparent, long-term relationships with suppliers and dealers." },
-  { icon: Leaf, title: "Promote green mobility", text: "Eco-friendly transport that reduces carbon footprints." },
-  { icon: Globe, title: "Expand globally", text: "A trusted name in India and international markets." },
+const leaders = [
+  { name: "K. Divya", role: "Founder" },
+  { name: "V. V. Sai Pradeep", role: "Managing Director · Sales" },
+  { name: "V. Sai Sundeep", role: "Managing Director · R&D" },
 ];
+
+const mission = [
+  "Engineer electric scooters that are quiet, clean and ready for every Indian street.",
+  "Make sustainable, high-quality electric vehicles accessible to riders, families and businesses.",
+  "Combine Indian engineering with global partnerships to deliver dependable quality.",
+  "Grow together with our dealers, fleet partners and export markets in India, Africa and beyond.",
+];
+
+const why = [
+  { icon: Globe, text: "Indian engineering, global partnerships — designed and built from Nellore, Andhra Pradesh." },
+  { icon: Sparkles, text: "Feature-rich as standard — hill hold, cruise control, reverse gear, remote locking, USB charging and parking function." },
+  { icon: Zap, text: "Choice of voltage — 48 V, 60 V and 72 V options to suit your daily ride." },
+  { icon: Palette, text: "Twelve colour options across two models, finished in durable PU paint." },
+  { icon: BatteryCharging, text: "In-house lithium-ion packs from 1.2 to 6 kWh, with bulk and custom orders." },
+  { icon: Factory, text: "Private-label manufacturing for fleets, institutions, distributors and exporters." },
+  { icon: KeyRound, text: "Signature design details — down to a key shaped by our own emblem." },
+];
+
+const initials = (n: string) => n.split(/[\s.]+/).filter(Boolean).slice(-2).map((w) => w[0]).join("");
 
 function Story({ home }: { home?: boolean }) {
   const { t } = useI18n();
@@ -35,11 +57,12 @@ function Story({ home }: { home?: boolean }) {
         </div>
       </div>
       <div className="reveal">
+        <span className="eyebrow mb-5">{t("Who we are")}</span>
         <h2 id="about-title" className="section-title">
           {t("From creation to")} <span className="text-primary">{t("revolution.")}</span>
         </h2>
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-          {t("Trideva EV Industries is a next-generation electric mobility company based in Nellore, Andhra Pradesh. Founded by K. Divya, we combine Indian engineering with global partnerships to make sustainable, high-quality electric vehicles accessible across India and the world.")}
+          {t("Trideva EV Industries is a next-generation electric mobility company based in Nellore, Andhra Pradesh. Founded by K. Divya, we combine Indian engineering with global partnerships to bring sustainable, high-quality electric vehicles to riders in India and abroad.")}
         </p>
         {home ? (
           <Link to="/about" className="btn-primary mt-8">
@@ -47,7 +70,7 @@ function Story({ home }: { home?: boolean }) {
           </Link>
         ) : (
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            {t("Our strengths are in-house lithium-ion battery technology, a dealer and service network, and a growing presence in international markets.")}
+            {t("Alongside our StormX and GraviX electric scooters, we build lithium-ion battery packs for vehicle makers, offer private-label manufacturing for businesses, and export to African countries and other international markets.")}
           </p>
         )}
       </div>
@@ -63,50 +86,106 @@ export default function About({ home }: { home?: boolean }) {
         <Story home={home} />
         {!home && (
           <>
-            <div className="reveal mt-28 max-w-3xl">
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{t("The meaning behind Trideva")}</h2>
-              <p className="mt-4 text-lg text-muted-foreground">{t("Our name draws from the three supreme powers in Hinduism, and the journey of every great idea.")}</p>
+            {/* A decade of expertise, in figures */}
+            <div className="reveal mt-24">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">{t("Trideva EV")}</p>
+              <h2 className="mt-2 max-w-3xl text-2xl font-semibold tracking-tight md:text-3xl">{t("A decade of expertise, innovation & excellence in electric mobility.")}</h2>
             </div>
-            <div className="reveal glass mt-10 grid overflow-hidden rounded-4xl md:grid-cols-3">
-              {trinity.map((tr) => (
-                <div key={tr.name} className="border-line/10 p-8 max-md:border-t md:border-l md:first:border-l-0">
-                  <div className="text-2xl font-semibold tracking-tight">{tr.name}</div>
-                  <div className="mt-1 text-lg text-primary">{t(tr.meaning)}</div>
-                  <p className="mt-4 text-muted-foreground">{t(tr.text)}</p>
+            <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {stats.map(({ icon: Icon, value, label, note }) => (
+                <div key={label} className="reveal glass rounded-4xl p-6">
+                  <Icon className="h-6 w-6 text-primary" />
+                  <dd className="mt-4 text-3xl font-bold tracking-tight">{value}</dd>
+                  <dt className="mt-1 font-semibold">{t(label)}</dt>
+                  <dd className="mt-1 text-sm text-muted-foreground">{t(note)}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
-            <div className="mt-5 grid gap-5 md:grid-cols-2">
-              <div className="reveal relative isolate overflow-hidden rounded-4xl bg-[#0d1216] p-9 text-white ring-1 ring-white/10">
-                <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-emerald-500/30 blur-3xl" />
-                <h2 className="text-2xl font-semibold">{t("Our vision")}</h2>
-                <p className="mt-4 text-lg leading-relaxed text-white/75">
-                  {t("To be a leading global electric mobility brand, delivering sustainable transport that protects the planet for future generations.")}
-                </p>
-              </div>
-              <div className="reveal rounded-4xl bg-gradient-to-br from-emerald-700 to-cyan-800 p-9 text-white">
-                <h2 className="text-2xl font-semibold">{t("Our mission")}</h2>
-                <ul className="mt-4 list-disc space-y-1.5 pl-5 text-lg text-white/85">
-                  <li>{t("Innovate and deliver high-quality EV products.")}</li>
-                  <li>{t("Build strong, transparent global partnerships.")}</li>
-                  <li>{t("Promote clean, green mobility worldwide.")}</li>
-                </ul>
-              </div>
+            {/* Leadership */}
+            <div className="reveal mt-24">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">{t("The people behind Trideva")}</p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{t("Leadership")}</h2>
             </div>
-
-            <h2 className="reveal mb-8 mt-28 text-2xl font-semibold tracking-tight md:text-3xl">{t("What guides us")}</h2>
-            <ul className="grid gap-x-10 sm:grid-cols-2">
-              {values.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="reveal flex gap-4 border-t border-line/10 py-6">
-                  <Icon className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
+            <ul className="mt-8 grid gap-5 md:grid-cols-3">
+              {leaders.map((l) => (
+                <li key={l.name} className="reveal glass flex items-center gap-5 rounded-4xl p-6">
+                  <span aria-hidden className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald-500 to-cyan-600 text-xl font-bold text-white shadow-lg shadow-emerald-700/20">
+                    {initials(l.name)}
+                  </span>
                   <div>
-                    <h3 className="text-lg font-semibold">{t(title)}</h3>
-                    <p className="mt-1 text-muted-foreground">{t(text)}</p>
+                    <div className="text-lg font-semibold">{l.name}</div>
+                    <div className="mt-0.5 text-sm font-medium text-primary">{t(l.role)}</div>
                   </div>
                 </li>
               ))}
             </ul>
+
+            {/* Signature design: the key shaped by the emblem */}
+            <div className="reveal relative isolate mt-24 overflow-hidden rounded-5xl bg-[#0b0f13] text-white ring-1 ring-white/10">
+              <div aria-hidden className="absolute -left-24 top-1/2 -z-10 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-emerald-500/20 blur-[110px]" />
+              <div aria-hidden className="absolute -right-20 -top-24 -z-10 h-80 w-80 rounded-full bg-white/[0.06] blur-[90px]" />
+              <div className="grid items-center gap-10 p-8 md:p-12 lg:grid-cols-[1fr_1.1fr] lg:gap-6 lg:p-16">
+                <div>
+                  <span className="inline-flex rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur-xl">{t("Signature design")}</span>
+                  <h2 className="mt-5 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+                    {t("Our logo")} <span className="bg-gradient-to-r from-emerald-300 to-emerald-500 bg-clip-text text-transparent">{t("shaped our key.")}</span>
+                  </h2>
+                  <p className="mt-5 max-w-md text-lg leading-relaxed text-white/70">
+                    {t("The rising figure and sweeping wings of the Trideva emblem are carried straight into the key you hold every day. A small detail that tells you this scooter was designed with intent.")}
+                  </p>
+                  <div className="mt-8 flex items-center gap-4">
+                    <span className="grid h-24 w-24 place-items-center rounded-3xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-xl">
+                      <img src={emblem3d} alt={t("Trideva emblem")} loading="lazy" className="h-full w-full object-contain" />
+                    </span>
+                    <ArrowRight className="h-6 w-6 text-emerald-400" aria-hidden />
+                    <span className="grid h-24 w-24 place-items-center rounded-3xl bg-gradient-to-b from-white to-slate-300 p-2 shadow-lg shadow-black/40">
+                      <img src={keyFull} alt="" loading="lazy" className="h-full w-full object-contain" />
+                    </span>
+                  </div>
+                </div>
+                <div className="relative">
+                  <div aria-hidden className="absolute inset-[12%] rounded-full bg-gradient-to-br from-white/15 to-emerald-400/10 blur-3xl" />
+                  <img src={keyClose} alt={t("Trideva scooter key shaped like the Trideva emblem")} loading="lazy" className="relative mx-auto w-full max-w-xl object-contain drop-shadow-[0_40px_40px_rgba(0,0,0,0.6)]" />
+                </div>
+              </div>
+            </div>
+
+            {/* Vision and mission */}
+            <div className="mt-24 grid gap-5 md:grid-cols-2">
+              <div className="reveal relative isolate overflow-hidden rounded-4xl bg-[#0d1216] p-9 text-white ring-1 ring-white/10">
+                <div aria-hidden className="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-emerald-500/30 blur-3xl" />
+                <h2 className="text-2xl font-semibold">{t("Our vision")}</h2>
+                <p className="mt-4 text-lg leading-relaxed text-white/75">
+                  {t("Trideva EV Industries aims to become a trusted name in electric mobility, taking clean, quiet, Indian-engineered scooters from Nellore to streets across India and international markets.")}
+                </p>
+              </div>
+              <div className="reveal rounded-4xl bg-gradient-to-br from-emerald-700 to-cyan-800 p-9 text-white">
+                <h2 className="text-2xl font-semibold">{t("Our mission")}</h2>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-white/85 md:text-lg">
+                  {mission.map((m) => <li key={m}>{t(m)}</li>)}
+                </ul>
+              </div>
+            </div>
+
+            {/* Why Trideva */}
+            <h2 className="reveal mb-8 mt-24 text-2xl font-semibold tracking-tight md:text-3xl">{t("Why Trideva?")}</h2>
+            <ul className="grid gap-x-10 sm:grid-cols-2">
+              {why.map(({ icon: Icon, text }) => (
+                <li key={text} className="reveal flex gap-4 border-t border-line/10 py-6">
+                  <Icon className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
+                  <p className="text-[17px] leading-relaxed">{t(text)}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="reveal mt-10 flex flex-wrap gap-3">
+              <Link to="/dealers" className="btn-primary">
+                <Handshake className="h-4 w-4" /> {t("Become a dealer")}
+              </Link>
+              <Link to="/models" className="btn-glass">
+                {t("Explore models")} <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </>
         )}
       </div>

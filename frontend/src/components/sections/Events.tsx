@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight, CalendarDays, Clapperboard, MapPin, Play } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { useContent } from "@/hooks/use-site";
+import { useContent, useSettings } from "@/hooks/use-site";
+import logo from "@/assets/brand/trideva-emblem.webp";
 import { assetUrl } from "@/lib/api";
 import type { EventItem } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -142,6 +143,46 @@ function Featured({ e }: { e: EventItem }) {
   );
 }
 
+/** Instagram profile card: handle from the link in Admin → Website, with Follow and Reels buttons. */
+function InstagramPanel() {
+  const { t } = useI18n();
+  const { instagram } = useSettings();
+  const handle = instagram.match(/instagram\.com\/([\w.]+)/i)?.[1];
+  if (!handle) return null;
+  const profile = `https://www.instagram.com/${handle}/`;
+  return (
+    <div className="reveal relative mb-14 rounded-5xl p-[1.5px] shadow-xl shadow-fuchsia-900/10" style={{ background: IG_GRADIENT }}>
+      <div className="glass-strong flex flex-col items-center gap-6 rounded-[calc(2.5rem-1.5px)] bg-surface/90 p-6 text-center md:flex-row md:p-8 md:text-left">
+        <a href={profile} target="_blank" rel="noreferrer" aria-hidden tabIndex={-1} className="shrink-0 rounded-full p-[3px]" style={{ background: IG_GRADIENT }}>
+          <span className="block rounded-full bg-surface p-[3px]">
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-white">
+              <img src={logo} alt="" className="h-14 w-14 object-contain" />
+            </span>
+          </span>
+        </a>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-center gap-1.5 md:justify-start">
+            <span className="text-lg font-bold">{handle}</span>
+            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-label={t("Verified")} role="img">
+              <path fill="#0095F6" d="m12 1.5 2.5 1.8 3.1-.1 1 2.9 2.5 1.9-.9 3 .9 3-2.5 1.9-1 2.9-3.1-.1L12 22.5l-2.5-1.8-3.1.1-1-2.9-2.5-1.9.9-3-.9-3 2.5-1.9 1-2.9 3.1.1L12 1.5Z" />
+              <path fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="m8.2 12.2 2.5 2.5 5.1-5.2" />
+            </svg>
+          </div>
+          <p className="mt-1 text-muted-foreground">{t("Reels from our factory, launches and rides. Follow us for the latest from Trideva.")}</p>
+        </div>
+        <div className="flex shrink-0 flex-wrap justify-center gap-3">
+          <a href={profile} target="_blank" rel="noreferrer" className="btn-pill text-white shadow-lg shadow-fuchsia-600/25 hover:brightness-110" style={{ background: IG_GRADIENT }}>
+            <InstagramGlyph className="h-4 w-4" /> {t("Follow on Instagram")}
+          </a>
+          <a href={`${profile}reels/`} target="_blank" rel="noreferrer" className="btn-glass">
+            <Play className="h-4 w-4" /> {t("Watch reels")} <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Events() {
   const { t } = useI18n();
   const { data, isLoading } = useContent("events");
@@ -157,8 +198,9 @@ export default function Events() {
     );
   if (!list.length)
     return (
-      <section className="container py-20 text-center">
-        <div className="glass mx-auto max-w-lg rounded-5xl px-8 py-14">
+      <section className="container py-16 md:py-20">
+        <InstagramPanel />
+        <div className="glass mx-auto max-w-lg rounded-5xl px-8 py-12 text-center">
           <Clapperboard className="mx-auto h-10 w-10 text-primary" />
           <p className="mt-4 text-lg font-semibold">{t("Events are coming soon.")}</p>
           <p className="mt-1 text-muted-foreground">{t("Follow us on Instagram for the latest from Trideva.")}</p>
@@ -170,6 +212,7 @@ export default function Events() {
   return (
     <section aria-label={t("Events")} className="py-16 md:py-20">
       <div className="container">
+        <InstagramPanel />
         <Featured e={first} />
         {!!rest.length && (
           <>
