@@ -544,4 +544,10 @@ export const sw: Record<string, string> = {
   "Now live at": "Inaendelea sasa",
   "Trideva EV Christmas Lucky Dip": "Bahati Nasibu ya Krismasi ya Trideva EV",
   "Trideva EV Christmas Lucky Dip at CMR Shopping Mall": "Bahati Nasibu ya Krismasi ya Trideva EV katika CMR Shopping Mall",
+  "Energy": "Nishati",
+  "Battery packs": "Betri",
+  "Trideva builds lithium-ion battery packs for its own scooters and for vehicle makers and businesses.": "Trideva inatengeneza betri za lithiamu-ioni kwa skuta zake na kwa watengenezaji wa magari na biashara.",
+  "Lithium-ion capacity range": "Kiwango cha uwezo wa lithiamu-ioni",
+  "Bulk & custom orders available on request": "Oda kubwa na maalum zinapatikana kwa ombi",
+  "Up to {km} km on a single charge": "Hadi km {km} kwa chaji moja",
 };

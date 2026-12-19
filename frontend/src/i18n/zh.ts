@@ -538,4 +538,10 @@ export const zh: Record<string, string> = {
   "Now live at": "正在进行",
   "Trideva EV Christmas Lucky Dip": "Trideva EV 圣诞幸运抽奖",
   "Trideva EV Christmas Lucky Dip at CMR Shopping Mall": "CMR 购物中心的 Trideva EV 圣诞幸运抽奖",
+  "Energy": "能源",
+  "Battery packs": "电池组",
+  "Trideva builds lithium-ion battery packs for its own scooters and for vehicle makers and businesses.": "Trideva 为自家踏板车以及整车厂和企业生产锂离子电池组。",
+  "Lithium-ion capacity range": "锂离子容量范围",
+  "Bulk & custom orders available on request": "可按需提供批量与定制订单",
+  "Up to {km} km on a single charge": "单次充电最高 {km} 公里",
 };

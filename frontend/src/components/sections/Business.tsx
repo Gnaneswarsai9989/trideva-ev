@@ -3,6 +3,7 @@ import { ArrowRight, BadgeCheck, Gift, Megaphone, PartyPopper, Store, BatteryCha
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import { assetUrl, cdnImage } from "@/lib/api";
 import { SectionHeader } from "./shared";
+import ModelName from "@/components/product/ModelName";
 import mallPhoto from "@/assets/brochure/mall-cmr.webp";
 
 type Item = { icon: typeof Truck; title: string; text: string };
@@ -240,29 +241,76 @@ const batterySteps = [
   { title: "Get a quote", text: "Our team will reply with pricing and lead time." },
 ];
 
-function CapacityScale() {
+const RANGE_MIN = 50;
+const RANGE_MAX = 250;
+const ranges = [
+  { name: "StormX", max: 250, photo: "metallic-grey-1" },
+  { name: "GraviX", max: 150, photo: "new-royal-blue-1" },
+];
+
+/** Highlighted energy panel from the brochure's Battery Packs page. */
+function EnergyPanel() {
   const { t } = useI18n();
   const marks = [1.2, 2, 3, 4, 5, 6];
   return (
-    <div className="reveal glass rounded-5xl p-7 md:p-12">
-      <div className="flex items-center gap-3 text-primary">
-        <BatteryCharging className="h-6 w-6" />
-        <span className="text-sm font-semibold uppercase tracking-wider">{t("Capacity range")}</span>
-      </div>
-      <p className="mt-4 text-[clamp(2.5rem,7vw,5rem)] font-bold leading-none tracking-[-0.04em]">
-        {BATTERY_MIN}<span className="text-muted-foreground"> – </span>{BATTERY_MAX}
-        <span className="ml-2 text-[0.45em] font-semibold text-muted-foreground">kWh</span>
-      </p>
-      <p className="mt-4 max-w-xl text-muted-foreground">{t("Lithium-ion battery packs manufactured by Trideva.")}</p>
-      <div className="mt-10" aria-hidden>
-        <div className="relative h-14 rounded-2xl border-2 border-foreground/80 p-1.5 pr-1.5 after:absolute after:-right-2.5 after:top-1/2 after:h-6 after:w-2 after:-translate-y-1/2 after:rounded-r after:bg-foreground/80">
-          <div className="h-full rounded-xl bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-600" />
+    <div className="reveal relative isolate overflow-hidden rounded-5xl bg-[#06110d] text-white shadow-2xl shadow-emerald-900/30 ring-1 ring-emerald-400/20">
+      <div aria-hidden className="absolute -left-32 -top-32 -z-10 h-[30rem] w-[30rem] rounded-full bg-emerald-500/25 blur-[120px]" />
+      <div aria-hidden className="absolute -bottom-40 right-0 -z-10 h-[26rem] w-[34rem] rounded-full bg-cyan-500/15 blur-[120px]" />
+      <div aria-hidden className="noise absolute inset-0 -z-10" />
+
+      <div className="grid gap-10 p-7 md:p-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:p-14">
+        {/* Capacity */}
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">
+            <Zap className="h-3.5 w-3.5" /> {t("Energy")}
+          </span>
+          <h2 className="mt-5 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.02] tracking-[-0.04em]">{t("Battery packs")}</h2>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/70">{t("Trideva builds lithium-ion battery packs for its own scooters and for vehicle makers and businesses.")}</p>
+
+          <p className="mt-8 bg-gradient-to-r from-emerald-300 via-emerald-400 to-cyan-300 bg-clip-text text-[clamp(3rem,8vw,5.5rem)] font-extrabold leading-none tracking-[-0.05em] text-transparent">
+            {BATTERY_MIN}–{BATTERY_MAX}<span className="ml-2 text-[0.42em] font-bold">kWh</span>
+          </p>
+          <p className="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-white/60">{t("Lithium-ion capacity range")}</p>
+
+          {/* Charging battery */}
+          <div className="mt-8" aria-hidden>
+            <div className="relative h-16 rounded-2xl border-2 border-white/70 p-1.5 after:absolute after:-right-3 after:top-1/2 after:h-7 after:w-2 after:-translate-y-1/2 after:rounded-r after:bg-white/70">
+              <div className="battery-charge relative h-full overflow-hidden rounded-xl bg-gradient-to-r from-emerald-400 via-emerald-500 to-cyan-400 shadow-[0_0_30px_rgba(52,211,153,0.55)]">
+                <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+              </div>
+              <Zap className="absolute left-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 fill-white text-white drop-shadow" />
+            </div>
+            <div className="relative mt-3 h-5 text-sm text-white/55">
+              {marks.map((m) => (
+                <span key={m} className="absolute -translate-x-1/2 first:translate-x-0 last:-translate-x-full" style={{ left: `${((m - BATTERY_MIN) / (BATTERY_MAX - BATTERY_MIN)) * 100}%` }}>
+                  {m}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-sm font-medium text-white/85 backdrop-blur">
+            <Package className="h-4 w-4 text-emerald-300" /> {t("Bulk & custom orders available on request")}
+          </p>
         </div>
-        <div className="relative mt-3 h-5 text-sm text-muted-foreground">
-          {marks.map((m) => (
-            <span key={m} className="absolute -translate-x-1/2 first:translate-x-0 last:-translate-x-full" style={{ left: `${((m - BATTERY_MIN) / (BATTERY_MAX - BATTERY_MIN)) * 100}%` }}>
-              {m}
-            </span>
+
+        {/* Range per charge */}
+        <div className="flex flex-col justify-center gap-4">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/60">{t("Range per charge")}</p>
+          {ranges.map((r) => (
+            <div key={r.name} className="flex items-center gap-5 rounded-4xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur-xl">
+              <img src={assetUrl(cdnImage(`catalog/${r.photo}.webp`))} alt="" loading="lazy" className="h-20 w-28 shrink-0 object-contain drop-shadow-[0_12px_14px_rgba(0,0,0,0.5)]" />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-lg font-semibold"><ModelName name={r.name} /></span>
+                  <span className="text-2xl font-bold tracking-tight">{RANGE_MIN}–{r.max} <span className="text-sm font-semibold text-white/60">km</span></span>
+                </div>
+                <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/10" aria-hidden>
+                  <div className="range-grow h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" style={{ width: `${(r.max / RANGE_MAX) * 100}%` }} />
+                </div>
+                <p className="mt-2 text-xs text-white/50">{t("Up to {km} km on a single charge", { km: r.max })}</p>
+              </div>
+            </div>
           ))}
         </div>
       </div>
@@ -277,7 +325,7 @@ export function Batteries() {
   return (
     <>
       <section aria-label={t("Capacity range")} className="container pt-16 md:pt-20">
-        <CapacityScale />
+        <EnergyPanel />
       </section>
       <section aria-labelledby="battery-why" className="py-16 md:py-20">
         <div className="container">
