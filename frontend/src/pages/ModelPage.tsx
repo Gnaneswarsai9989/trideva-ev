@@ -12,6 +12,8 @@ import { SPEC_LABELS, type Product } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { cdnImage } from "@/lib/api";
 import ModelName from "@/components/product/ModelName";
+import Signature from "@/components/sections/Signature";
+import { brochureFor } from "@/lib/brochure";
 
 const fallbackImg = cdnImage("site/ai-bike.png");
 
@@ -23,6 +25,7 @@ function Model({ p }: { p: Product }) {
   const [shot, setShot] = useState(0);
   const color = colors[ci];
   const images = color ? color.images : [p.image || fallbackImg];
+  const brochure = brochureFor(p.name);
   const specs = SPEC_LABELS.map(([k, label]) => ({ label, value: p.specs?.[k] })).filter((s) => s.value);
 
   const pickColor = (i: number) => {
@@ -132,6 +135,33 @@ function Model({ p }: { p: Product }) {
           </section>
         )}
 
+        {brochure && (
+          <section className="mt-20" aria-labelledby="full-spec-title">
+            <h2 id="full-spec-title" className="text-center text-2xl font-semibold tracking-tight md:text-3xl">{t("Full specifications")}</h2>
+            <div className="mx-auto mt-10 grid max-w-5xl gap-5 lg:grid-cols-[1.4fr_1fr]">
+              <dl className="glass divide-y divide-line/10 rounded-4xl px-7 py-3">
+                {brochure.specs.map(([k, v]) => (
+                  <div key={k} className="flex items-baseline justify-between gap-6 py-3.5">
+                    <dt className="text-[15px] text-muted-foreground">{t(k)}</dt>
+                    <dd className="text-right font-semibold">{t(v)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="glass rounded-4xl p-7">
+                <h3 className="text-xl font-semibold">{t("Ride & security features")}</h3>
+                <ul className="mt-5 flex flex-wrap gap-2.5">
+                  {brochure.features.map((f) => (
+                    <li key={f} className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-2 text-sm font-medium text-primary">
+                      <Check className="h-3.5 w-3.5" /> {t(f)}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 text-xs text-muted-foreground">{t("Images are for representation. Badging, finish and equipment may differ on the actual vehicle. Specifications subject to change.")}</p>
+              </div>
+            </div>
+          </section>
+        )}
+
         {p.gallery?.length > 0 && (
           <section className="mt-20" aria-labelledby="detail-title">
             <h2 id="detail-title" className="text-center text-2xl font-semibold tracking-tight md:text-3xl">{t("A closer look")}</h2>
@@ -145,6 +175,9 @@ function Model({ p }: { p: Product }) {
             </div>
           </section>
         )}
+      </div>
+      <div className="mt-20">
+        <Signature />
       </div>
     </div>
   );

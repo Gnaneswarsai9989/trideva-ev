@@ -1,8 +1,9 @@
 import { useI18n } from "@/i18n";
-import { ArrowRight, BadgeCheck, BatteryCharging, Brush, Building2, Car, Factory, Globe, Handshake, Layers, Package, Palette, Settings2, Stamp, Truck, Wrench, Zap } from "lucide-react";
+import { ArrowRight, BadgeCheck, Gift, Megaphone, PartyPopper, Store, BatteryCharging, Brush, Building2, Car, Factory, Globe, Handshake, Layers, Package, Palette, Settings2, Stamp, Truck, Wrench, Zap } from "lucide-react";
 import { useEnquiry } from "@/components/enquiry/EnquiryProvider";
 import { assetUrl, cdnImage } from "@/lib/api";
 import { SectionHeader } from "./shared";
+import mallPhoto from "@/assets/brochure/mall-cmr.webp";
 
 type Item = { icon: typeof Truck; title: string; text: string };
 
@@ -140,6 +141,51 @@ const b2bSteps = [
   { title: "Delivery and support", text: "We deliver and stay in touch for service." },
 ];
 
+const mallPoints: Item[] = [
+  { icon: Store, title: "In-mall scooter displays", text: "Our models showcased in high-footfall spaces." },
+  { icon: Gift, title: "Festive campaigns", text: "Lucky dips, draws and seasonal offers." },
+  { icon: PartyPopper, title: "Shopper engagement", text: "A prize that draws crowds to the mall." },
+  { icon: Megaphone, title: "Brand co-promotion", text: "Joint visibility for the mall and Trideva." },
+];
+
+/** Retail partnerships: shopping malls (brochure page 14). */
+function RetailPartners() {
+  const { t } = useI18n();
+  return (
+    <section aria-labelledby="b2b-malls" className="py-16 md:py-20">
+      <div className="container grid items-center gap-10 lg:grid-cols-[1fr_0.8fr] lg:gap-16">
+        <div className="reveal">
+          <span className="eyebrow mb-5">{t("Retail partnerships")}</span>
+          <h2 id="b2b-malls" className="section-title">{t("Ready to collaborate with shopping malls.")}</h2>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            {t("Trideva EV partners with shopping malls to bring electric mobility right where families shop. Live scooter displays, festive offers and engaging campaigns turn footfall into real interest.")}
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {mallPoints.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="glass flex gap-4 rounded-3xl p-5">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="h-5 w-5" /></span>
+                <div>
+                  <div className="font-semibold">{t(title)}</div>
+                  <p className="mt-0.5 text-sm text-muted-foreground">{t(text)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <figure className="reveal relative mx-auto w-full max-w-sm">
+          <div aria-hidden className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-amber-300/30 via-rose-300/20 to-emerald-300/30 blur-3xl" />
+          <img src={mallPhoto} alt={t("Trideva EV Christmas Lucky Dip at CMR Shopping Mall")} loading="lazy" className="aspect-[9/16] w-full rounded-5xl object-cover shadow-2xl ring-1 ring-line/10" />
+          <figcaption className="glass-strong absolute inset-x-4 bottom-4 rounded-3xl p-4">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{t("Now live at")}</span>
+            <div className="mt-1 text-lg font-bold">CMR Shopping Mall</div>
+            <p className="text-sm text-muted-foreground">{t("Trideva EV Christmas Lucky Dip")}</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export function B2B() {
   const { t } = useI18n();
   const { openEnquiry } = useEnquiry();
@@ -153,6 +199,7 @@ export function B2B() {
           <IconList items={b2bWho} />
         </div>
       </section>
+      <RetailPartners />
       <section aria-labelledby="b2b-how" className="aurora relative py-16 md:py-20">
         <div className="container">
           <SectionHeader id="b2b-how" title={t("How it works")} />

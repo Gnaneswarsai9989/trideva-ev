@@ -9,6 +9,7 @@ import ScrollStory, { FeatureMarquee } from "@/components/sections/ScrollStory";
 import { PageHero } from "@/components/sections/shared";
 import ShowroomHero from "@/components/sections/Showroom";
 import Events from "@/components/sections/Events";
+import Signature from "@/components/sections/Signature";
 import { B2B, Batteries } from "@/components/sections/Business";
 import { usePageTitle } from "@/hooks/use-site";
 import { assetUrl, cdnImage } from "@/lib/api";
@@ -43,6 +44,7 @@ export function ModelsPage() {
       <PageHero variant="split" eyebrow={t("StormX and Gravix")} chips={[t("Six colours each"), t("Top speed 25 km/h"), t("48 V to 72 V")]} title={t("Find your ride.")} lead={t("Two electric scooters, six colours each. Pick a colour and compare the details.")} image={photo("frosted-royal-blue-2")} imageAlt={t("Trideva scooter in {color}", { color: t("Frosted Royal Blue") })} tint="#16338f" />
       <Products />
       <Compare />
+      <Signature />
     </>
   );
 }
@@ -89,6 +91,7 @@ export function AboutPage() {
     <>
       <PageHero variant="card" eyebrow={t("Nellore, Andhra Pradesh")} title={t("About Trideva")} lead={t("An electric mobility company from Nellore, Andhra Pradesh, with a global outlook.")} image={photo("coffee-brown-1")} imageAlt={t("Trideva scooter in {color}", { color: t("Coffee Brown") })} tint="#8a5a33" tint2="#d08a3c" />
       <About />
+      <Signature />
       <Testimonials />
     </>
   );

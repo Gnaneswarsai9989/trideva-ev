@@ -5,6 +5,9 @@ import { assetUrl, cdnImage } from "@/lib/api";
 import emblem3d from "@/assets/about/emblem-3d.webp";
 import keyFull from "@/assets/about/key.webp";
 import keyClose from "@/assets/about/key-closeup.webp";
+import divya from "@/assets/brochure/leader-divya.webp";
+import saiPradeep from "@/assets/brochure/leader-sai-pradeep.webp";
+import saiSundeep from "@/assets/brochure/leader-sai-sundeep.webp";
 
 const c = (n: string) => assetUrl(cdnImage(`catalog/${n}.webp`));
 
@@ -17,9 +20,9 @@ const stats = [
 ];
 
 const leaders = [
-  { name: "K. Divya", role: "Founder" },
-  { name: "V. V. Sai Pradeep", role: "Managing Director · Sales" },
-  { name: "V. Sai Sundeep", role: "Managing Director · R&D" },
+  { name: "K. Divya", role: "Founder", photo: divya },
+  { name: "V. V. Sai Pradeep", role: "Managing Director · Sales", photo: saiPradeep },
+  { name: "V. Sai Sundeep", role: "Managing Director · R&D", photo: saiSundeep },
 ];
 
 const mission = [
@@ -38,8 +41,6 @@ const why = [
   { icon: Factory, text: "Private-label manufacturing for fleets, institutions, distributors and exporters." },
   { icon: KeyRound, text: "Signature design details — down to a key shaped by our own emblem." },
 ];
-
-const initials = (n: string) => n.split(/[\s.]+/).filter(Boolean).slice(-2).map((w) => w[0]).join("");
 
 function Story({ home }: { home?: boolean }) {
   const { t } = useI18n();
@@ -107,16 +108,19 @@ export default function About({ home }: { home?: boolean }) {
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">{t("The people behind Trideva")}</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{t("Leadership")}</h2>
             </div>
-            <ul className="mt-8 grid gap-5 md:grid-cols-3">
+            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {leaders.map((l) => (
-                <li key={l.name} className="reveal glass flex items-center gap-5 rounded-4xl p-6">
-                  <span aria-hidden className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald-500 to-cyan-600 text-xl font-bold text-white shadow-lg shadow-emerald-700/20">
-                    {initials(l.name)}
-                  </span>
-                  <div>
-                    <div className="text-lg font-semibold">{l.name}</div>
-                    <div className="mt-0.5 text-sm font-medium text-primary">{t(l.role)}</div>
-                  </div>
+                <li key={l.name} className="reveal group">
+                  <figure className="glass overflow-hidden rounded-5xl">
+                    <div className="relative aspect-[4/4.4] overflow-hidden bg-gradient-to-b from-emerald-100 via-slate-100 to-cyan-100 dark:from-emerald-950 dark:via-slate-900 dark:to-cyan-950">
+                      <div aria-hidden className="absolute inset-x-[12%] bottom-[-20%] aspect-square rounded-full bg-white/70 blur-2xl dark:bg-emerald-400/10" />
+                      <img src={l.photo} alt={l.name} loading="lazy" className="absolute inset-x-0 bottom-0 mx-auto h-[96%] w-auto object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.03]" />
+                    </div>
+                    <figcaption className="px-6 py-5">
+                      <div className="text-xl font-semibold tracking-tight">{l.name}</div>
+                      <div className="mt-1 text-sm font-semibold uppercase tracking-[0.12em] text-primary">{t(l.role)}</div>
+                    </figcaption>
+                  </figure>
                 </li>
               ))}
             </ul>
